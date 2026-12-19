@@ -1,1 +1,1429 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مسابقة إلكترونية: حددي مستواك | الأمن المعلوماتي</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap');
 
+    :root {
+      --navy: #0B2545;
+      --navy-dark: #071930;
+      --teal: #288BA8;
+      --teal-light: #35A0BF;
+      --gold: #C8963E;
+      --red: #A83232;
+      --bg-page: #F4F6F9;
+      --bg-card: #FFFFFF;
+      --gray-bar: #E2E7EE;
+      --border-soft: #DCE3EC;
+      --text-main: #1A2B42;
+      --text-muted: #5A6B82;
+      --shadow-card: 0 10px 30px rgba(11, 37, 69, 0.08);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Tajawal', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      line-height: 1.65;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 960px;
+      margin: 24px auto;
+      padding: 0 16px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .slide-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--border-soft);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 620px;
+      animation: fadeIn 0.35s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .screen {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    /* Cover Screen */
+    .cover-hero {
+      position: relative;
+      flex: 1;
+      min-height: 560px;
+      background:
+        linear-gradient(135deg, rgba(7, 25, 48, 0.94) 0%, rgba(11, 37, 69, 0.88) 55%, rgba(40, 139, 168, 0.85) 100%),
+        radial-gradient(circle at 20% 80%, rgba(53, 160, 191, 0.25), transparent 50%);
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 48px 24px;
+      overflow: hidden;
+    }
+
+    .cover-grid-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 36px 36px;
+      pointer-events: none;
+    }
+
+    .cover-content {
+      position: relative;
+      z-index: 2;
+      max-width: 720px;
+    }
+
+    .moe-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      padding: 6px 18px;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      margin-bottom: 22px;
+      backdrop-filter: blur(6px);
+    }
+
+    .cover-kicker {
+      color: #7FD4EC;
+      font-size: 1.25rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .cover-title {
+      font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 14px;
+      letter-spacing: -0.3px;
+    }
+
+    .cover-subtitle {
+      font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+      color: #E2EEF8;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+
+    .cover-org {
+      font-size: 1rem;
+      color: #B4C8DF;
+      margin-bottom: 24px;
+    }
+
+    .designer-pill {
+      display: inline-block;
+      background: rgba(40, 139, 168, 0.25);
+      border: 1px solid rgba(127, 212, 236, 0.45);
+      color: #FFFFFF;
+      padding: 6px 20px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 32px;
+    }
+
+    /* Slide Header (Matching Reference Images) */
+    .slide-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 24px 28px 14px;
+      flex-wrap: wrap;
+    }
+
+    .header-title-wrap {
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .header-title-bar {
+      background: var(--gray-bar);
+      padding: 10px 20px;
+      border-radius: 6px 6px 0 0;
+      border-bottom: 3px solid var(--teal);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .header-title-text {
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .question-badge {
+      background: var(--navy);
+      color: #FFFFFF;
+      padding: 10px 24px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 1rem;
+      white-space: nowrap;
+      box-shadow: 0 4px 10px rgba(11, 37, 69, 0.16);
+    }
+
+    .slide-body {
+      padding: 16px 28px 28px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    /* Instructions Screen */
+    .instructions-intro {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 20px;
+      font-weight: 500;
+    }
+
+    .instructions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 26px;
+    }
+
+    .instruction-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: #FAFBFD;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 14px 20px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .instruction-item:hover {
+      border-color: var(--teal);
+      transform: translateX(-3px);
+    }
+
+    .instruction-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .instruction-num {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--navy);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+    }
+
+    .instruction-label {
+      font-weight: 800;
+      color: var(--navy);
+      font-size: 1.1rem;
+    }
+
+    .instruction-desc {
+      color: var(--text-muted);
+      font-size: 1rem;
+      font-weight: 500;
+      text-align: left;
+    }
+
+    /* Question Screen */
+    .timer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .timer-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #EDF6F9;
+      border: 1px solid #BCE0EB;
+      color: var(--navy);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 1rem;
+    }
+
+    .timer-pill.warning {
+      background: #FDF2F2;
+      border-color: #F2B8B8;
+      color: var(--red);
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+
+    .timer-controls {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-mini {
+      background: #FFFFFF;
+      border: 1px solid var(--border-soft);
+      color: var(--text-main);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-mini:hover {
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: #E6ECF2;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--teal);
+      width: 100%;
+      transition: width 0.4s linear, background-color 0.3s;
+    }
+
+    .question-banner {
+      background: var(--navy);
+      color: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 24px 28px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 22px;
+      box-shadow: 0 6px 18px rgba(11, 37, 69, 0.14);
+    }
+
+    .q-circle-num {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: var(--teal);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .question-text {
+      font-size: clamp(1.15rem, 2.2vw, 1.45rem);
+      font-weight: 700;
+      line-height: 1.5;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .option-btn {
+      background: #FFFFFF;
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: right;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .option-btn:hover {
+      border-color: var(--teal);
+      background: #F4FAFC;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 14px rgba(40, 139, 168, 0.1);
+    }
+
+    .option-letter {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #EEF3F8;
+      color: var(--navy);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1.05rem;
+      flex-shrink: 0;
+      transition: all 0.2s;
+    }
+
+    .option-btn:hover .option-letter {
+      background: var(--teal);
+      color: #FFFFFF;
+    }
+
+    /* Answer Explanation Screen */
+    .answer-banner {
+      background: var(--teal);
+      color: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 22px 26px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 6px 18px rgba(40, 139, 168, 0.2);
+    }
+
+    .answer-circle-letter {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      color: var(--teal);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .answer-banner-content small {
+      display: block;
+      font-size: 0.9rem;
+      opacity: 0.9;
+      margin-bottom: 2px;
+    }
+
+    .answer-banner-content strong {
+      font-size: clamp(1.15rem, 2.2vw, 1.4rem);
+      font-weight: 800;
+    }
+
+    .user-status-bar {
+      padding: 12px 18px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-weight: 700;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .user-status-bar.correct {
+      background: #E8F7F0;
+      border: 1px solid #A7E0C3;
+      color: #15633B;
+    }
+
+    .user-status-bar.wrong {
+      background: #FDF1F1;
+      border: 1px solid #F0B6B6;
+      color: #962626;
+    }
+
+    .user-status-bar.timeout {
+      background: #FEF7EA;
+      border: 1px solid #F3D59B;
+      color: #8A5A00;
+    }
+
+    .why-box {
+      background: #F8FAFC;
+      border: 1px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      margin-bottom: 20px;
+    }
+
+    .why-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      color: var(--navy);
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .why-dot {
+      width: 10px;
+      height: 10px;
+      background: var(--teal);
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    .why-text {
+      color: var(--text-main);
+      font-size: 1.05rem;
+      line-height: 1.7;
+    }
+
+    .answer-footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .point-pill {
+      background: #EEF2F7;
+      color: var(--navy);
+      padding: 8px 18px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    /* Evaluation Scale Screen */
+    .score-summary-card {
+      background: linear-gradient(135deg, var(--navy) 0%, #153E70 100%);
+      color: #FFFFFF;
+      border-radius: var(--radius-md);
+      padding: 22px 26px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .score-big {
+      font-size: 2.2rem;
+      font-weight: 900;
+      color: #7FD4EC;
+    }
+
+    .scale-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .scale-card {
+      background: #FFFFFF;
+      border: 2px solid var(--border-soft);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      text-align: center;
+      transition: all 0.25s ease;
+      opacity: 0.65;
+    }
+
+    .scale-card.active-tier {
+      opacity: 1;
+      transform: translateY(-6px);
+      box-shadow: 0 12px 24px rgba(11, 37, 69, 0.15);
+      border-color: var(--navy);
+    }
+
+    .scale-header {
+      padding: 14px 10px;
+      color: #FFFFFF;
+      font-weight: 900;
+      font-size: 1.2rem;
+    }
+
+    .tier-expert .scale-header { background: var(--teal); }
+    .tier-aware .scale-header { background: var(--navy); }
+    .tier-boost .scale-header { background: var(--gold); }
+    .tier-review .scale-header { background: var(--red); }
+
+    .scale-body {
+      padding: 18px 12px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .scale-title {
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: var(--navy);
+      margin-bottom: 8px;
+    }
+
+    .scale-desc {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .scale-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+    }
+
+    .tier-expert .scale-dot { background: var(--teal); }
+    .tier-aware .scale-dot { background: var(--navy); }
+    .tier-boost .scale-dot { background: var(--gold); }
+    .tier-review .scale-dot { background: var(--red); }
+
+    /* Review Modal / Section */
+    .review-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 410px;
+      overflow-y: auto;
+      padding-left: 6px;
+      margin-bottom: 20px;
+    }
+
+    .review-item {
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 14px 16px;
+      background: #FAFBFD;
+    }
+
+    .review-q {
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+
+    .review-meta {
+      font-size: 0.95rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: var(--teal);
+      color: #FFFFFF;
+      border: none;
+      padding: 13px 30px;
+      border-radius: 10px;
+      font-size: 1.1rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: 0 6px 16px rgba(40, 139, 168, 0.28);
+    }
+
+    .btn-primary:hover {
+      background: var(--teal-light);
+      transform: translateY(-2px);
+    }
+
+    .btn-navy {
+      background: var(--navy);
+      color: #FFFFFF;
+      border: none;
+      padding: 13px 28px;
+      border-radius: 10px;
+      font-size: 1.05rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-navy:hover {
+      background: #143A69;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--navy);
+      border: 2px solid var(--navy);
+      padding: 11px 24px;
+      border-radius: 10px;
+      font-size: 1.02rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .btn-outline:hover {
+      background: #EEF3F8;
+    }
+
+    .actions-center {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Slide Footer */
+    .slide-footer {
+      border-top: 1px solid var(--border-soft);
+      padding: 12px 28px;
+      background: #FAFBFD;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .footer-site {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      direction: ltr;
+    }
+
+    .footer-square {
+      width: 9px;
+      height: 9px;
+      background: var(--teal);
+      display: inline-block;
+    }
+
+    .footer-designer {
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    @media (max-width: 768px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+      .scale-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .instruction-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .instruction-desc {
+        text-align: right;
+        padding-right: 52px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .scale-grid {
+        grid-template-columns: 1fr;
+      }
+      .slide-header, .slide-body, .slide-footer {
+        padding-right: 16px;
+        padding-left: 16px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="app-container">
+    <div class="slide-card">
+
+      <!-- 1. شاشة البداية (الغلاف) -->
+      <section id="screen-cover" class="screen active">
+        <div class="cover-hero">
+          <div class="cover-grid-bg"></div>
+          <div class="cover-content">
+            <div class="moe-badge">وزارة التعليم • الإدارة العامة للتعليم بمحافظة الطائف</div>
+            <div class="cover-kicker">الأمن المعلوماتي</div>
+            <h1 class="cover-title">مسابقة إلكترونية: حددي مستواك</h1>
+            <p class="cover-subtitle">مسابقة تفاعلية في نظام مكافحة الجرائم المعلوماتية وعقوباته</p>
+            <p class="cover-org">وحدة الوعي الفكري بالإدارة العامة للتعليم بمحافظة الطائف</p>
+            <div>
+              <span class="designer-pill">تصميم : فوز السالمي</span>
+            </div>
+            <button type="button" class="btn-primary" onclick="goToScreen('screen-instructions')">
+              ابدئي المسابقة الآن
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. شاشة تعليمات المسابقة -->
+      <section id="screen-instructions" class="screen">
+        <div class="slide-header">
+          <div class="header-title-wrap">
+            <div class="header-title-bar">
+              <span class="header-title-text">تعليمات المسابقة</span>
+            </div>
+          </div>
+        </div>
+        <div class="slide-body">
+          <p class="instructions-intro">
+            مسابقة تفاعلية تقيس وعي الطالب والطالبة بنظام مكافحة الجرائم المعلوماتية وأنواعها وعقوباتها ووسائل الحماية الرقمية.
+          </p>
+          <div class="instructions-list">
+            <div class="instruction-item">
+              <div class="instruction-right">
+                <span class="instruction-num">١</span>
+                <span class="instruction-label">عدد الأسئلة</span>
+              </div>
+              <span class="instruction-desc">١٠ أسئلة اختيار من متعدد مستخرجة من عرض الجرائم المعلوماتية</span>
+            </div>
+            <div class="instruction-item">
+              <div class="instruction-right">
+                <span class="instruction-num">٢</span>
+                <span class="instruction-label">زمن السؤال</span>
+              </div>
+              <span class="instruction-desc">٣٠ ثانية للتفكير، ثم يُعلن المتسابقون إجابتهم قبل عرض الحل</span>
+            </div>
+            <div class="instruction-item">
+              <div class="instruction-right">
+                <span class="instruction-num">٣</span>
+                <span class="instruction-label">طريقة الاحتساب</span>
+              </div>
+              <span class="instruction-desc">نقطة واحدة لكل إجابة صحيحة، ولا خصم على الإجابة الخاطئة</span>
+            </div>
+            <div class="instruction-item">
+              <div class="instruction-right">
+                <span class="instruction-num">٤</span>
+                <span class="instruction-label">الفوز</span>
+              </div>
+              <span class="instruction-desc">تُعرض الإجابة الصحيحة بعد كل سؤال مباشرة، والفائز صاحب أعلى نقاط</span>
+            </div>
+          </div>
+          <div class="actions-center">
+            <button type="button" class="btn-navy" onclick="startQuiz()">بدء السؤال الأول</button>
+            <button type="button" class="btn-outline" onclick="goToScreen('screen-cover')">العودة للغلاف</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. شاشة السؤال -->
+      <section id="screen-question" class="screen">
+        <div class="slide-header">
+          <div class="header-title-wrap">
+            <div class="header-title-bar">
+              <span id="q-slide-title" class="header-title-text">السؤال الأول</span>
+            </div>
+          </div>
+          <div id="q-badge" class="question-badge">سؤال ١ من ١٠</div>
+        </div>
+        <div class="slide-body">
+          <div class="timer-row">
+            <div id="timer-pill" class="timer-pill">
+              <span>⏱ الوقت المتبقي:</span>
+              <span id="timer-seconds">٣٠</span>
+              <span>ثانية</span>
+            </div>
+            <div class="timer-controls">
+              <button type="button" id="btn-pause" class="btn-mini" onclick="togglePause()">إيقاف مؤقت</button>
+              <button type="button" class="btn-mini" onclick="revealTimeoutAnswer()">إظهار الإجابة</button>
+            </div>
+          </div>
+
+          <div class="progress-track">
+            <div id="progress-fill" class="progress-fill"></div>
+          </div>
+
+          <div class="question-banner">
+            <div id="q-circle-num" class="q-circle-num">١</div>
+            <div id="q-text" class="question-text"></div>
+          </div>
+
+          <div id="options-container" class="options-grid"></div>
+        </div>
+      </section>
+
+      <!-- 4. شاشة الإجابة والشرح -->
+      <section id="screen-answer" class="screen">
+        <div class="slide-header">
+          <div class="header-title-wrap">
+            <div class="header-title-bar">
+              <span id="ans-slide-title" class="header-title-text">إجابة السؤال الأول</span>
+            </div>
+          </div>
+          <div id="ans-badge" class="question-badge">إجابة ١ من ١٠</div>
+        </div>
+        <div class="slide-body">
+          <div id="user-status-bar" class="user-status-bar"></div>
+
+          <div class="answer-banner">
+            <div id="ans-letter" class="answer-circle-letter">أ</div>
+            <div class="answer-banner-content">
+              <small>الإجابة الصحيحة</small>
+              <strong id="ans-text"></strong>
+            </div>
+          </div>
+
+          <div class="why-box">
+            <div class="why-title">
+              <span class="why-dot"></span>
+              <span>لماذا؟</span>
+            </div>
+            <p id="ans-why" class="why-text"></p>
+          </div>
+
+          <div class="answer-footer-row">
+            <div class="point-pill">إجابة صحيحة = نقطة واحدة | نقاطك الحالية: <span id="live-score">٠</span></div>
+            <button type="button" id="btn-next-step" class="btn-navy" onclick="nextQuestion()">السؤال التالي</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. شاشة سلم التقييم -->
+      <section id="screen-scale" class="screen">
+        <div class="slide-header">
+          <div class="header-title-wrap">
+            <div class="header-title-bar">
+              <span class="header-title-text">سلّم التقييم</span>
+            </div>
+          </div>
+          <div class="question-badge">النتيجة النهائية</div>
+        </div>
+        <div class="slide-body">
+          <p class="instructions-intro">احسب نقاطك ثم حدّد مستواك في الوعي بالأمن المعلوماتي.</p>
+
+          <div class="score-summary-card">
+            <div>
+              <div style="font-size: 0.95rem; opacity: 0.85;">مجموع نقاطك المكتسبة</div>
+              <div class="score-big"><span id="final-score-num">٠</span> من ١٠</div>
+            </div>
+            <div style="text-align: left;">
+              <div style="font-size: 0.95rem; opacity: 0.85;">مستواك في الأمن المعلوماتي</div>
+              <div id="final-tier-name" style="font-size: 1.5rem; font-weight: 900; color: #FFFFFF;">خبير رقمي</div>
+            </div>
+          </div>
+
+          <div class="scale-grid">
+            <div id="tier-expert" class="scale-card tier-expert">
+              <div class="scale-header">٩ – ١٠</div>
+              <div class="scale-body">
+                <div>
+                  <div class="scale-title">خبير رقمي</div>
+                  <div class="scale-desc">وعي متقدم بالنظام والعقوبات ووسائل الحماية</div>
+                </div>
+                <span class="scale-dot"></span>
+              </div>
+            </div>
+
+            <div id="tier-aware" class="scale-card tier-aware">
+              <div class="scale-header">٧ – ٨</div>
+              <div class="scale-body">
+                <div>
+                  <div class="scale-title">واعٍ رقمياً</div>
+                  <div class="scale-desc">معرفة جيدة تحتاج إلى تثبيت بعض التفاصيل</div>
+                </div>
+                <span class="scale-dot"></span>
+              </div>
+            </div>
+
+            <div id="tier-boost" class="scale-card tier-boost">
+              <div class="scale-header">٥ – ٦</div>
+              <div class="scale-body">
+                <div>
+                  <div class="scale-title">بحاجة إلى تعزيز</div>
+                  <div class="scale-desc">يُنصح بمراجعة أنواع الجرائم والعقوبات</div>
+                </div>
+                <span class="scale-dot"></span>
+              </div>
+            </div>
+
+            <div id="tier-review" class="scale-card tier-review">
+              <div class="scale-header">٤ فأقل</div>
+              <div class="scale-body">
+                <div>
+                  <div class="scale-title">بحاجة إلى مراجعة</div>
+                  <div class="scale-desc">يُعاد عرض المحتوى التوعوي كاملاً</div>
+                </div>
+                <span class="scale-dot"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="actions-center">
+            <button type="button" class="btn-outline" onclick="openReview()">مراجعة جميع الأسئلة</button>
+            <button type="button" class="btn-primary" onclick="goToScreen('screen-thanks')">شاشة الختام</button>
+            <button type="button" class="btn-navy" onclick="restartQuiz()">إعادة المسابقة</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. شاشة مراجعة الإجابات -->
+      <section id="screen-review" class="screen">
+        <div class="slide-header">
+          <div class="header-title-wrap">
+            <div class="header-title-bar">
+              <span class="header-title-text">مراجعة الأسئلة والإجابات</span>
+            </div>
+          </div>
+          <div id="review-score-badge" class="question-badge">٠ / ١٠</div>
+        </div>
+        <div class="slide-body">
+          <div id="review-list" class="review-list"></div>
+          <div class="actions-center">
+            <button type="button" class="btn-navy" onclick="goToScreen('screen-scale')">العودة لسلم التقييم</button>
+            <button type="button" class="btn-primary" onclick="restartQuiz()">إعادة المسابقة</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. شاشة الختام (شكراً لكم) -->
+      <section id="screen-thanks" class="screen">
+        <div class="cover-hero">
+          <div class="cover-grid-bg"></div>
+          <div class="cover-content">
+            <div class="moe-badge">وزارة التعليم • Ministry of Education</div>
+            <h2 class="cover-title" style="font-size: clamp(2.4rem, 5vw, 3.6rem); margin-bottom: 16px;">شكراً لكم</h2>
+            <p class="cover-org" style="font-size: 1.15rem; margin-bottom: 24px;">
+              وحدة الوعي الفكري بالإدارة العامة للتعليم بمحافظة الطائف
+            </p>
+            <div>
+              <span class="designer-pill">تصميم : فوز السالمي</span>
+            </div>
+            <div class="actions-center">
+              <button type="button" class="btn-primary" onclick="restartQuiz()">إعادة المسابقة</button>
+              <button type="button" class="btn-outline" style="background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.4);" onclick="goToScreen('screen-scale')">العودة للنتيجة</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- التذييل الثابت المطابق للشرائح -->
+      <footer class="slide-footer">
+        <div class="footer-site">
+          <span class="footer-square"></span>
+          <span>WWW.MOE.GOV.SA</span>
+        </div>
+        <div class="footer-designer">تصميم : فوز السالمي</div>
+        <div>مسابقة الأمن المعلوماتي</div>
+      </footer>
+
+    </div>
+  </main>
+
+  <script>
+    const arabicOrdinals = [
+      'الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس',
+      'السادس', 'السابع', 'الثامن', 'التاسع', 'العاشر'
+    ];
+
+    const arabicDigits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
+    function toArabicNum(num) {
+      return String(num).replace(/[0-9]/g, d => arabicDigits[Number(d)]);
+    }
+
+    const quizData = [
+      {
+        q: 'ما المقصود بالجريمة المعلوماتية؟',
+        options: [
+          { letter: 'أ', text: 'كل فعل يُرتكب باستخدام الحاسب الآلي أو الشبكة المعلوماتية بالمخالفة لأحكام النظام' },
+          { letter: 'ب', text: 'أي خطأ فني يقع أثناء استخدام الحاسب الآلي' },
+          { letter: 'ج', text: 'نشر الأخبار والمعلومات عبر مواقع التواصل' },
+          { letter: 'د', text: 'استخدام البرامج المدفوعة دون اشتراك' }
+        ],
+        correct: 0,
+        why: 'هي كل استخدام للحاسب الآلي أو الشبكة المعلوماتية يخالف نظام مكافحة الجرائم المعلوماتية، ويشمل الدخول غير المصرح به للأنظمة والحسابات، والإضرار بالبيانات أو بخصوصية الأفراد عبر الوسائل التقنية.'
+      },
+      {
+        q: 'بأي عام صدر نظام مكافحة الجرائم المعلوماتية بمرسوم ملكي؟',
+        options: [
+          { letter: 'أ', text: '١٤٢٠هـ' },
+          { letter: 'ب', text: '١٤٢٨هـ' },
+          { letter: 'ج', text: '١٤٣٥هـ' },
+          { letter: 'د', text: '١٤٤٢هـ' }
+        ],
+        correct: 1,
+        why: 'صدر النظام بمرسوم ملكي عام ١٤٢٨هـ، ويتكوّن من ١٦ مادة تنظّم الجرائم المعلوماتية والعقوبات المقررة لها.'
+      },
+      {
+        q: 'ما الجهة المختصة بنظام مكافحة الجرائم المعلوماتية؟',
+        options: [
+          { letter: 'أ', text: 'وزارة التجارة' },
+          { letter: 'ب', text: 'النيابة العامة' },
+          { letter: 'ج', text: 'هيئة الاتصالات والفضاء والتقنية' },
+          { letter: 'د', text: 'الهيئة العامة للإحصاء' }
+        ],
+        correct: 2,
+        why: 'هيئة الاتصالات والفضاء والتقنية هي الجهة المختصة بالنظام، وهي المرجع في تنظيم الجرائم المعلوماتية وما يتصل بها.'
+      },
+      {
+        q: 'أي مما يلي ليس من أهداف نظام مكافحة الجرائم المعلوماتية؟',
+        options: [
+          { letter: 'أ', text: 'الحد من وقوع الجرائم المعلوماتية' },
+          { letter: 'ب', text: 'حماية حقوق مستخدمي الحاسبات والشبكات' },
+          { letter: 'ج', text: 'زيادة أرباح شركات الاتصالات' },
+          { letter: 'د', text: 'تعزيز الثقة في التعاملات الإلكترونية' }
+        ],
+        correct: 2,
+        why: 'أهداف النظام أربعة: الحد من الجرائم، وحفظ حقوق المستخدمين، وصون الأمن المعلوماتي، وتعزيز الثقة في التعاملات الإلكترونية بالمجتمع، أما أرباح الشركات فليست من أهدافه.'
+      },
+      {
+        q: 'تلقّى طالب رسالة تهدده بنشر صوره ما لم يدفع مبلغاً مالياً. ما نوع هذه الجريمة؟',
+        options: [
+          { letter: 'أ', text: 'انتحال الشخصية' },
+          { letter: 'ب', text: 'الابتزاز الإلكتروني' },
+          { letter: 'ج', text: 'الاختراق الإلكتروني' },
+          { letter: 'د', text: 'نشر محتوى مسيء' }
+        ],
+        correct: 1,
+        why: 'الابتزاز الإلكتروني هو التهديد بنشر صور أو معلومات مقابل مطالب، والمادة الثالثة تجرّم التهديد أو الابتزاز لحمل الشخص على القيام بفعل أو الامتناع عنه.'
+      },
+      {
+        q: 'أنشأ شخص حساباً باسم زميله وصورته لينشر ما يسيء إليه. هذه الجريمة تُسمّى:',
+        options: [
+          { letter: 'أ', text: 'انتحال الشخصية' },
+          { letter: 'ب', text: 'التنصت والالتقاط' },
+          { letter: 'ج', text: 'العبث بالمواقع' },
+          { letter: 'د', text: 'الاحتيال المالي' }
+        ],
+        correct: 0,
+        why: 'انتحال الشخصية هو استخدام هوية شخص آخر دون إذنه للإضرار به، وهو من أبرز أنواع الجرائم المعلوماتية.'
+      },
+      {
+        q: 'ما العقوبة القصوى المقررة في المادة الثالثة من النظام؟',
+        options: [
+          { letter: 'أ', text: '٦ أشهر سجن و ١٠٠ ألف ريال' },
+          { letter: 'ب', text: 'سنة سجن و ٥٠٠ ألف ريال' },
+          { letter: 'ج', text: '٣ سنوات سجن ومليونا ريال' },
+          { letter: 'د', text: '١٠ سنوات سجن و ٥ ملايين ريال' }
+        ],
+        correct: 1,
+        why: 'تصل عقوبة المادة الثالثة إلى السجن سنة والغرامة ٥٠٠ ألف ريال، وتشمل التنصت، والتهديد، والدخول غير المشروع، والتشهير.'
+      },
+      {
+        q: 'الاحتيال وانتحال الصفة والوصول غير المشروع للبيانات البنكية تعالجها:',
+        options: [
+          { letter: 'أ', text: 'المادة الأولى' },
+          { letter: 'ب', text: 'المادة الثالثة' },
+          { letter: 'ج', text: 'المادة الرابعة' },
+          { letter: 'د', text: 'المادة السابعة' }
+        ],
+        correct: 2,
+        why: 'المادة الرابعة تعالج الاحتيال وانتحال الصفة والوصول إلى البيانات البنكية، وتصل عقوبتها إلى ٣ سنوات سجن وغرامة مليوني ريال.'
+      },
+      {
+        q: 'أقصى عقوبة في النظام (١٠ سنوات سجن و ٥ ملايين ريال) تُطبّق على:',
+        options: [
+          { letter: 'أ', text: 'التشهير بالآخرين' },
+          { letter: 'ب', text: 'الجرائم الماسة بأمن الدولة والإرهاب الإلكتروني' },
+          { letter: 'ج', text: 'التقاط الصور بالجوال' },
+          { letter: 'د', text: 'الدخول غير المشروع لموقع إلكتروني' }
+        ],
+        correct: 1,
+        why: 'المادة السابعة تعالج الجرائم الماسة بأمن الدولة أو الإرهاب الإلكتروني، وعقوبتها تصل إلى ١٠ سنوات سجن وغرامة ٥ ملايين ريال، وهي أشد عقوبة في النظام.'
+      },
+      {
+        q: 'ما أول إجراء صحيح عند التعرّض للابتزاز الإلكتروني؟',
+        options: [
+          { letter: 'أ', text: 'دفع المبلغ لإنهاء الأمر سريعاً' },
+          { letter: 'ب', text: 'التفاوض مع المبتز لتخفيض المبلغ' },
+          { letter: 'ج', text: 'عدم الاستجابة وحفظ الأدلة ثم الإبلاغ' },
+          { letter: 'د', text: 'حذف الحساب وتجاهل الموضوع' }
+        ],
+        correct: 2,
+        why: 'الخطوة الأولى ألا تستجيب لطلبات المبتز ولا تدفع أي مبلغ، ثم تحتفظ بالأدلة (لقطات الشاشة والمحادثات)، وتُبلّغ الجهات المختصة وتخبر أسرتك أو معلمك فوراً.'
+      }
+    ];
+
+    let currentIndex = 0;
+    let score = 0;
+    let userAnswers = [];
+    let timerInterval = null;
+    let timeLeft = 30;
+    let isPaused = false;
+
+    function goToScreen(screenId) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      const target = document.getElementById(screenId);
+      if (target) target.classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startQuiz() {
+      currentIndex = 0;
+      score = 0;
+      userAnswers = [];
+      renderQuestion();
+      goToScreen('screen-question');
+    }
+
+    function restartQuiz() {
+      clearTimer();
+      startQuiz();
+    }
+
+    function renderQuestion() {
+      clearTimer();
+      isPaused = false;
+      timeLeft = 30;
+      document.getElementById('btn-pause').textContent = 'إيقاف مؤقت';
+
+      const item = quizData[currentIndex];
+      const numAr = toArabicNum(currentIndex + 1);
+
+      document.getElementById('q-slide-title').textContent = 'السؤال ' + arabicOrdinals[currentIndex];
+      document.getElementById('q-badge').textContent = 'سؤال ' + numAr + ' من ١٠';
+      document.getElementById('q-circle-num').textContent = numAr;
+      document.getElementById('q-text').textContent = item.q;
+
+      const container = document.getElementById('options-container');
+      container.innerHTML = '';
+
+      item.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-btn';
+        btn.innerHTML = `
+          <span class="option-letter">${opt.letter}</span>
+          <span>${opt.text}</span>
+        `;
+        btn.onclick = () => selectAnswer(idx);
+        container.appendChild(btn);
+      });
+
+      updateTimerUI();
+      timerInterval = setInterval(() => {
+        if (!isPaused) {
+          timeLeft--;
+          updateTimerUI();
+          if (timeLeft <= 0) {
+            clearTimer();
+            revealTimeoutAnswer();
+          }
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const pill = document.getElementById('timer-pill');
+      const secEl = document.getElementById('timer-seconds');
+      const bar = document.getElementById('progress-fill');
+
+      secEl.textContent = toArabicNum(Math.max(0, timeLeft));
+      const pct = (Math.max(0, timeLeft) / 30) * 100;
+      bar.style.width = pct + '%';
+
+      if (timeLeft <= 7) {
+        pill.classList.add('warning');
+        bar.style.backgroundColor = '#A83232';
+      } else {
+        pill.classList.remove('warning');
+        bar.style.backgroundColor = '#288BA8';
+      }
+    }
+
+    function togglePause() {
+      isPaused = !isPaused;
+      document.getElementById('btn-pause').textContent = isPaused ? 'استئناف الوقت' : 'إيقاف مؤقت';
+    }
+
+    function clearTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function selectAnswer(selectedIdx) {
+      clearTimer();
+      const item = quizData[currentIndex];
+      const isCorrect = selectedIdx === item.correct;
+      if (isCorrect) score++;
+
+      userAnswers[currentIndex] = {
+        selected: selectedIdx,
+        isCorrect: isCorrect,
+        timedOut: false
+      };
+
+      showAnswerScreen(selectedIdx, isCorrect, false);
+    }
+
+    function revealTimeoutAnswer() {
+      clearTimer();
+      userAnswers[currentIndex] = {
+        selected: -1,
+        isCorrect: false,
+        timedOut: true
+      };
+      showAnswerScreen(-1, false, true);
+    }
+
+    function showAnswerScreen(selectedIdx, isCorrect, timedOut) {
+      const item = quizData[currentIndex];
+      const correctOpt = item.options[item.correct];
+      const numAr = toArabicNum(currentIndex + 1);
+
+      document.getElementById('ans-slide-title').textContent = 'إجابة السؤال ' + arabicOrdinals[currentIndex];
+      document.getElementById('ans-badge').textContent = 'إجابة ' + numAr + ' من ١٠';
+      document.getElementById('ans-letter').textContent = correctOpt.letter;
+      document.getElementById('ans-text').textContent = correctOpt.text;
+      document.getElementById('ans-why').textContent = item.why;
+      document.getElementById('live-score').textContent = toArabicNum(score);
+
+      const statusBar = document.getElementById('user-status-bar');
+      statusBar.className = 'user-status-bar';
+
+      if (timedOut) {
+        statusBar.classList.add('timeout');
+        statusBar.innerHTML = '<span>⏱ انتهى وقت التفكير المخصص للسؤال دون اختيار إجابة.</span><span>٠ نقطة</span>';
+      } else if (isCorrect) {
+        statusBar.classList.add('correct');
+        statusBar.innerHTML = `<span>✔ أحسنتِ! إجابتك (${item.options[selectedIdx].letter}) صحيحة.</span><span>+١ نقطة</span>`;
+      } else {
+        statusBar.classList.add('wrong');
+        statusBar.innerHTML = `<span>✖ إجابتك المختارة (${item.options[selectedIdx].letter}) غير صحيحة.</span><span>٠ نقطة</span>`;
+      }
+
+      const nextBtn = document.getElementById('btn-next-step');
+      nextBtn.textContent = (currentIndex < quizData.length - 1) ? 'السؤال التالي' : 'عرض سلّم التقييم';
+
+      goToScreen('screen-answer');
+    }
+
+    function nextQuestion() {
+      if (currentIndex < quizData.length - 1) {
+        currentIndex++;
+        renderQuestion();
+        goToScreen('screen-question');
+      } else {
+        showEvaluationScale();
+      }
+    }
+
+    function showEvaluationScale() {
+      document.getElementById('final-score-num').textContent = toArabicNum(score);
+
+      document.querySelectorAll('.scale-card').forEach(c => c.classList.remove('active-tier'));
+
+      let tierId = 'tier-review';
+      let tierLabel = 'بحاجة إلى مراجعة';
+
+      if (score >= 9) {
+        tierId = 'tier-expert';
+        tierLabel = 'خبير رقمي';
+      } else if (score >= 7) {
+        tierId = 'tier-aware';
+        tierLabel = 'واعٍ رقمياً';
+      } else if (score >= 5) {
+        tierId = 'tier-boost';
+        tierLabel = 'بحاجة إلى تعزيز';
+      }
+
+      document.getElementById(tierId).classList.add('active-tier');
+      document.getElementById('final-tier-name').textContent = tierLabel;
+
+      goToScreen('screen-scale');
+    }
+
+    function openReview() {
+      document.getElementById('review-score-badge').textContent = toArabicNum(score) + ' / ١٠';
+      const list = document.getElementById('review-list');
+      list.innerHTML = '';
+
+      quizData.forEach((item, idx) => {
+        const record = userAnswers[idx] || { selected: -1, isCorrect: false, timedOut: true };
+        const correctOpt = item.options[item.correct];
+        const userText = record.selected >= 0
+          ? `${item.options[record.selected].letter}) ${item.options[record.selected].text}`
+          : 'لم تُحدَّد إجابة';
+
+        const div = document.createElement('div');
+        div.className = 'review-item';
+        div.innerHTML = `
+          <div class="review-q">${toArabicNum(idx + 1)}. ${item.q}</div>
+          <div class="review-meta">
+            <span style="color: ${record.isCorrect ? '#15633B' : '#962626'}; font-weight: 700;">
+              إجابتك: ${userText}
+            </span>
+            <span style="color: #0B2545; font-weight: 700;">
+              الصحيحة: ${correctOpt.letter}) ${correctOpt.text}
+            </span>
+          </div>
+        `;
+        list.appendChild(div);
+      });
+
+      goToScreen('screen-review');
+    }
+  </script>
+</body>
+</html>
