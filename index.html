@@ -1,1429 +1,846 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مسابقة إلكترونية: حددي مستواك | الأمن المعلوماتي</title>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap');
-
-    :root {
-      --navy: #0B2545;
-      --navy-dark: #071930;
-      --teal: #288BA8;
-      --teal-light: #35A0BF;
-      --gold: #C8963E;
-      --red: #A83232;
-      --bg-page: #F4F6F9;
-      --bg-card: #FFFFFF;
-      --gray-bar: #E2E7EE;
-      --border-soft: #DCE3EC;
-      --text-main: #1A2B42;
-      --text-muted: #5A6B82;
-      --shadow-card: 0 10px 30px rgba(11, 37, 69, 0.08);
-      --radius-lg: 16px;
-      --radius-md: 12px;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Tajawal', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, sans-serif;
-    }
-
-    body {
-      background-color: var(--bg-page);
-      color: var(--text-main);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      line-height: 1.65;
-    }
-
-    .app-container {
-      width: 100%;
-      max-width: 960px;
-      margin: 24px auto;
-      padding: 0 16px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .slide-card {
-      background: var(--bg-card);
-      border-radius: var(--radius-lg);
-      box-shadow: var(--shadow-card);
-      border: 1px solid var(--border-soft);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      min-height: 620px;
-      animation: fadeIn 0.35s ease;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .screen {
-      display: none;
-      flex: 1;
-      flex-direction: column;
-    }
-
-    .screen.active {
-      display: flex;
-    }
-
-    /* Cover Screen */
-    .cover-hero {
-      position: relative;
-      flex: 1;
-      min-height: 560px;
-      background:
-        linear-gradient(135deg, rgba(7, 25, 48, 0.94) 0%, rgba(11, 37, 69, 0.88) 55%, rgba(40, 139, 168, 0.85) 100%),
-        radial-gradient(circle at 20% 80%, rgba(53, 160, 191, 0.25), transparent 50%);
-      color: #FFFFFF;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 48px 24px;
-      overflow: hidden;
-    }
-
-    .cover-grid-bg {
-      position: absolute;
-      inset: 0;
-      background-image:
-        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-      background-size: 36px 36px;
-      pointer-events: none;
-    }
-
-    .cover-content {
-      position: relative;
-      z-index: 2;
-      max-width: 720px;
-    }
-
-    .moe-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      padding: 6px 18px;
-      border-radius: 999px;
-      font-size: 0.95rem;
-      font-weight: 500;
-      margin-bottom: 22px;
-      backdrop-filter: blur(6px);
-    }
-
-    .cover-kicker {
-      color: #7FD4EC;
-      font-size: 1.25rem;
-      font-weight: 700;
-      margin-bottom: 8px;
-    }
-
-    .cover-title {
-      font-size: clamp(2.1rem, 4.5vw, 3.2rem);
-      font-weight: 900;
-      line-height: 1.25;
-      margin-bottom: 14px;
-      letter-spacing: -0.3px;
-    }
-
-    .cover-subtitle {
-      font-size: clamp(1.1rem, 2.2vw, 1.4rem);
-      color: #E2EEF8;
-      font-weight: 500;
-      margin-bottom: 12px;
-    }
-
-    .cover-org {
-      font-size: 1rem;
-      color: #B4C8DF;
-      margin-bottom: 24px;
-    }
-
-    .designer-pill {
-      display: inline-block;
-      background: rgba(40, 139, 168, 0.25);
-      border: 1px solid rgba(127, 212, 236, 0.45);
-      color: #FFFFFF;
-      padding: 6px 20px;
-      border-radius: 8px;
-      font-size: 1rem;
-      font-weight: 700;
-      margin-bottom: 32px;
-    }
-
-    /* Slide Header (Matching Reference Images) */
-    .slide-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 24px 28px 14px;
-      flex-wrap: wrap;
-    }
-
-    .header-title-wrap {
-      flex: 1;
-      min-width: 240px;
-    }
-
-    .header-title-bar {
-      background: var(--gray-bar);
-      padding: 10px 20px;
-      border-radius: 6px 6px 0 0;
-      border-bottom: 3px solid var(--teal);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .header-title-text {
-      font-size: 1.35rem;
-      font-weight: 800;
-      color: var(--navy);
-    }
-
-    .question-badge {
-      background: var(--navy);
-      color: #FFFFFF;
-      padding: 10px 24px;
-      border-radius: 8px;
-      font-weight: 700;
-      font-size: 1rem;
-      white-space: nowrap;
-      box-shadow: 0 4px 10px rgba(11, 37, 69, 0.16);
-    }
-
-    .slide-body {
-      padding: 16px 28px 28px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    /* Instructions Screen */
-    .instructions-intro {
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 1.05rem;
-      margin-bottom: 20px;
-      font-weight: 500;
-    }
-
-    .instructions-list {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      margin-bottom: 26px;
-    }
-
-    .instruction-item {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      background: #FAFBFD;
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-md);
-      padding: 14px 20px;
-      transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-
-    .instruction-item:hover {
-      border-color: var(--teal);
-      transform: translateX(-3px);
-    }
-
-    .instruction-right {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .instruction-num {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: var(--navy);
-      color: #FFFFFF;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 1.05rem;
-      flex-shrink: 0;
-    }
-
-    .instruction-label {
-      font-weight: 800;
-      color: var(--navy);
-      font-size: 1.1rem;
-    }
-
-    .instruction-desc {
-      color: var(--text-muted);
-      font-size: 1rem;
-      font-weight: 500;
-      text-align: left;
-    }
-
-    /* Question Screen */
-    .timer-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-
-    .timer-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: #EDF6F9;
-      border: 1px solid #BCE0EB;
-      color: var(--navy);
-      padding: 6px 16px;
-      border-radius: 999px;
-      font-weight: 800;
-      font-size: 1rem;
-    }
-
-    .timer-pill.warning {
-      background: #FDF2F2;
-      border-color: #F2B8B8;
-      color: var(--red);
-      animation: pulse 1s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.03); }
-    }
-
-    .timer-controls {
-      display: flex;
-      gap: 8px;
-    }
-
-    .btn-mini {
-      background: #FFFFFF;
-      border: 1px solid var(--border-soft);
-      color: var(--text-main);
-      padding: 6px 14px;
-      border-radius: 8px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s;
-    }
-
-    .btn-mini:hover {
-      border-color: var(--teal);
-      color: var(--teal);
-    }
-
-    .progress-track {
-      width: 100%;
-      height: 6px;
-      background: #E6ECF2;
-      border-radius: 999px;
-      overflow: hidden;
-      margin-bottom: 18px;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: var(--teal);
-      width: 100%;
-      transition: width 0.4s linear, background-color 0.3s;
-    }
-
-    .question-banner {
-      background: var(--navy);
-      color: #FFFFFF;
-      border-radius: var(--radius-md);
-      padding: 24px 28px;
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      margin-bottom: 22px;
-      box-shadow: 0 6px 18px rgba(11, 37, 69, 0.14);
-    }
-
-    .q-circle-num {
-      width: 48px;
-      height: 48px;
-      border-radius: 50%;
-      background: var(--teal);
-      color: #FFFFFF;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.3rem;
-      font-weight: 900;
-      flex-shrink: 0;
-    }
-
-    .question-text {
-      font-size: clamp(1.15rem, 2.2vw, 1.45rem);
-      font-weight: 700;
-      line-height: 1.5;
-    }
-
-    .options-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 14px;
-    }
-
-    .option-btn {
-      background: #FFFFFF;
-      border: 2px solid var(--border-soft);
-      border-radius: var(--radius-md);
-      padding: 16px 18px;
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      text-align: right;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      font-size: 1.08rem;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    .option-btn:hover {
-      border-color: var(--teal);
-      background: #F4FAFC;
-      transform: translateY(-2px);
-      box-shadow: 0 6px 14px rgba(40, 139, 168, 0.1);
-    }
-
-    .option-letter {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      background: #EEF3F8;
-      color: var(--navy);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 1.05rem;
-      flex-shrink: 0;
-      transition: all 0.2s;
-    }
-
-    .option-btn:hover .option-letter {
-      background: var(--teal);
-      color: #FFFFFF;
-    }
-
-    /* Answer Explanation Screen */
-    .answer-banner {
-      background: var(--teal);
-      color: #FFFFFF;
-      border-radius: var(--radius-md);
-      padding: 22px 26px;
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      margin-bottom: 18px;
-      box-shadow: 0 6px 18px rgba(40, 139, 168, 0.2);
-    }
-
-    .answer-circle-letter {
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      background: #FFFFFF;
-      color: var(--teal);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.35rem;
-      font-weight: 900;
-      flex-shrink: 0;
-    }
-
-    .answer-banner-content small {
-      display: block;
-      font-size: 0.9rem;
-      opacity: 0.9;
-      margin-bottom: 2px;
-    }
-
-    .answer-banner-content strong {
-      font-size: clamp(1.15rem, 2.2vw, 1.4rem);
-      font-weight: 800;
-    }
-
-    .user-status-bar {
-      padding: 12px 18px;
-      border-radius: 10px;
-      margin-bottom: 16px;
-      font-weight: 700;
-      font-size: 1rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .user-status-bar.correct {
-      background: #E8F7F0;
-      border: 1px solid #A7E0C3;
-      color: #15633B;
-    }
-
-    .user-status-bar.wrong {
-      background: #FDF1F1;
-      border: 1px solid #F0B6B6;
-      color: #962626;
-    }
-
-    .user-status-bar.timeout {
-      background: #FEF7EA;
-      border: 1px solid #F3D59B;
-      color: #8A5A00;
-    }
-
-    .why-box {
-      background: #F8FAFC;
-      border: 1px solid var(--border-soft);
-      border-radius: var(--radius-md);
-      padding: 20px 22px;
-      margin-bottom: 20px;
-    }
-
-    .why-title {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 800;
-      color: var(--navy);
-      font-size: 1.1rem;
-      margin-bottom: 8px;
-    }
-
-    .why-dot {
-      width: 10px;
-      height: 10px;
-      background: var(--teal);
-      border-radius: 2px;
-      display: inline-block;
-    }
-
-    .why-text {
-      color: var(--text-main);
-      font-size: 1.05rem;
-      line-height: 1.7;
-    }
-
-    .answer-footer-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .point-pill {
-      background: #EEF2F7;
-      color: var(--navy);
-      padding: 8px 18px;
-      border-radius: 8px;
-      font-weight: 800;
-      font-size: 0.95rem;
-    }
-
-    /* Evaluation Scale Screen */
-    .score-summary-card {
-      background: linear-gradient(135deg, var(--navy) 0%, #153E70 100%);
-      color: #FFFFFF;
-      border-radius: var(--radius-md);
-      padding: 22px 26px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 22px;
-    }
-
-    .score-big {
-      font-size: 2.2rem;
-      font-weight: 900;
-      color: #7FD4EC;
-    }
-
-    .scale-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 14px;
-      margin-bottom: 24px;
-    }
-
-    .scale-card {
-      background: #FFFFFF;
-      border: 2px solid var(--border-soft);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      text-align: center;
-      transition: all 0.25s ease;
-      opacity: 0.65;
-    }
-
-    .scale-card.active-tier {
-      opacity: 1;
-      transform: translateY(-6px);
-      box-shadow: 0 12px 24px rgba(11, 37, 69, 0.15);
-      border-color: var(--navy);
-    }
-
-    .scale-header {
-      padding: 14px 10px;
-      color: #FFFFFF;
-      font-weight: 900;
-      font-size: 1.2rem;
-    }
-
-    .tier-expert .scale-header { background: var(--teal); }
-    .tier-aware .scale-header { background: var(--navy); }
-    .tier-boost .scale-header { background: var(--gold); }
-    .tier-review .scale-header { background: var(--red); }
-
-    .scale-body {
-      padding: 18px 12px;
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .scale-title {
-      font-weight: 800;
-      font-size: 1.1rem;
-      color: var(--navy);
-      margin-bottom: 8px;
-    }
-
-    .scale-desc {
-      font-size: 0.92rem;
-      color: var(--text-muted);
-      margin-bottom: 14px;
-    }
-
-    .scale-dot {
-      width: 10px;
-      height: 10px;
-      border-radius: 2px;
-    }
-
-    .tier-expert .scale-dot { background: var(--teal); }
-    .tier-aware .scale-dot { background: var(--navy); }
-    .tier-boost .scale-dot { background: var(--gold); }
-    .tier-review .scale-dot { background: var(--red); }
-
-    /* Review Modal / Section */
-    .review-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      max-height: 410px;
-      overflow-y: auto;
-      padding-left: 6px;
-      margin-bottom: 20px;
-    }
-
-    .review-item {
-      border: 1px solid var(--border-soft);
-      border-radius: 10px;
-      padding: 14px 16px;
-      background: #FAFBFD;
-    }
-
-    .review-q {
-      font-weight: 800;
-      color: var(--navy);
-      margin-bottom: 6px;
-    }
-
-    .review-meta {
-      font-size: 0.95rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    /* Buttons */
-    .btn-primary {
-      background: var(--teal);
-      color: #FFFFFF;
-      border: none;
-      padding: 13px 30px;
-      border-radius: 10px;
-      font-size: 1.1rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: all 0.2s ease;
-      box-shadow: 0 6px 16px rgba(40, 139, 168, 0.28);
-    }
-
-    .btn-primary:hover {
-      background: var(--teal-light);
-      transform: translateY(-2px);
-    }
-
-    .btn-navy {
-      background: var(--navy);
-      color: #FFFFFF;
-      border: none;
-      padding: 13px 28px;
-      border-radius: 10px;
-      font-size: 1.05rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .btn-navy:hover {
-      background: #143A69;
-      transform: translateY(-2px);
-    }
-
-    .btn-outline {
-      background: #FFFFFF;
-      color: var(--navy);
-      border: 2px solid var(--navy);
-      padding: 11px 24px;
-      border-radius: 10px;
-      font-size: 1.02rem;
-      font-weight: 800;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .btn-outline:hover {
-      background: #EEF3F8;
-    }
-
-    .actions-center {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
-    }
-
-    /* Slide Footer */
-    .slide-footer {
-      border-top: 1px solid var(--border-soft);
-      padding: 12px 28px;
-      background: #FAFBFD;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .footer-site {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-      direction: ltr;
-    }
-
-    .footer-square {
-      width: 9px;
-      height: 9px;
-      background: var(--teal);
-      display: inline-block;
-    }
-
-    .footer-designer {
-      font-weight: 700;
-      color: var(--navy);
-    }
-
-    @media (max-width: 768px) {
-      .options-grid {
-        grid-template-columns: 1fr;
-      }
-      .scale-grid {
-        grid-template-columns: repeat(2, 1fr);
-      }
-      .instruction-item {
-        flex-direction: column;
-        align-items: flex-start;
-      }
-      .instruction-desc {
-        text-align: right;
-        padding-right: 52px;
-      }
-    }
-
-    @media (max-width: 480px) {
-      .scale-grid {
-        grid-template-columns: 1fr;
-      }
-      .slide-header, .slide-body, .slide-footer {
-        padding-right: 16px;
-        padding-left: 16px;
-      }
-    }
-  </style>
-</head>
-<body>
-
-  <main class="app-container">
-    <div class="slide-card">
-
-      <!-- 1. شاشة البداية (الغلاف) -->
-      <section id="screen-cover" class="screen active">
-        <div class="cover-hero">
-          <div class="cover-grid-bg"></div>
-          <div class="cover-content">
-            <div class="moe-badge">وزارة التعليم • الإدارة العامة للتعليم بمحافظة الطائف</div>
-            <div class="cover-kicker">الأمن المعلوماتي</div>
-            <h1 class="cover-title">مسابقة إلكترونية: حددي مستواك</h1>
-            <p class="cover-subtitle">مسابقة تفاعلية في نظام مكافحة الجرائم المعلوماتية وعقوباته</p>
-            <p class="cover-org">وحدة الوعي الفكري بالإدارة العامة للتعليم بمحافظة الطائف</p>
-            <div>
-              <span class="designer-pill">تصميم : فوز السالمي</span>
-            </div>
-            <button type="button" class="btn-primary" onclick="goToScreen('screen-instructions')">
-              ابدئي المسابقة الآن
-            </button>
-          </div>
-        </div>
-      </section>
-
-      <!-- 2. شاشة تعليمات المسابقة -->
-      <section id="screen-instructions" class="screen">
-        <div class="slide-header">
-          <div class="header-title-wrap">
-            <div class="header-title-bar">
-              <span class="header-title-text">تعليمات المسابقة</span>
-            </div>
-          </div>
-        </div>
-        <div class="slide-body">
-          <p class="instructions-intro">
-            مسابقة تفاعلية تقيس وعي الطالب والطالبة بنظام مكافحة الجرائم المعلوماتية وأنواعها وعقوباتها ووسائل الحماية الرقمية.
-          </p>
-          <div class="instructions-list">
-            <div class="instruction-item">
-              <div class="instruction-right">
-                <span class="instruction-num">١</span>
-                <span class="instruction-label">عدد الأسئلة</span>
-              </div>
-              <span class="instruction-desc">١٠ أسئلة اختيار من متعدد مستخرجة من عرض الجرائم المعلوماتية</span>
-            </div>
-            <div class="instruction-item">
-              <div class="instruction-right">
-                <span class="instruction-num">٢</span>
-                <span class="instruction-label">زمن السؤال</span>
-              </div>
-              <span class="instruction-desc">٣٠ ثانية للتفكير، ثم يُعلن المتسابقون إجابتهم قبل عرض الحل</span>
-            </div>
-            <div class="instruction-item">
-              <div class="instruction-right">
-                <span class="instruction-num">٣</span>
-                <span class="instruction-label">طريقة الاحتساب</span>
-              </div>
-              <span class="instruction-desc">نقطة واحدة لكل إجابة صحيحة، ولا خصم على الإجابة الخاطئة</span>
-            </div>
-            <div class="instruction-item">
-              <div class="instruction-right">
-                <span class="instruction-num">٤</span>
-                <span class="instruction-label">الفوز</span>
-              </div>
-              <span class="instruction-desc">تُعرض الإجابة الصحيحة بعد كل سؤال مباشرة، والفائز صاحب أعلى نقاط</span>
-            </div>
-          </div>
-          <div class="actions-center">
-            <button type="button" class="btn-navy" onclick="startQuiz()">بدء السؤال الأول</button>
-            <button type="button" class="btn-outline" onclick="goToScreen('screen-cover')">العودة للغلاف</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- 3. شاشة السؤال -->
-      <section id="screen-question" class="screen">
-        <div class="slide-header">
-          <div class="header-title-wrap">
-            <div class="header-title-bar">
-              <span id="q-slide-title" class="header-title-text">السؤال الأول</span>
-            </div>
-          </div>
-          <div id="q-badge" class="question-badge">سؤال ١ من ١٠</div>
-        </div>
-        <div class="slide-body">
-          <div class="timer-row">
-            <div id="timer-pill" class="timer-pill">
-              <span>⏱ الوقت المتبقي:</span>
-              <span id="timer-seconds">٣٠</span>
-              <span>ثانية</span>
-            </div>
-            <div class="timer-controls">
-              <button type="button" id="btn-pause" class="btn-mini" onclick="togglePause()">إيقاف مؤقت</button>
-              <button type="button" class="btn-mini" onclick="revealTimeoutAnswer()">إظهار الإجابة</button>
-            </div>
-          </div>
-
-          <div class="progress-track">
-            <div id="progress-fill" class="progress-fill"></div>
-          </div>
-
-          <div class="question-banner">
-            <div id="q-circle-num" class="q-circle-num">١</div>
-            <div id="q-text" class="question-text"></div>
-          </div>
-
-          <div id="options-container" class="options-grid"></div>
-        </div>
-      </section>
-
-      <!-- 4. شاشة الإجابة والشرح -->
-      <section id="screen-answer" class="screen">
-        <div class="slide-header">
-          <div class="header-title-wrap">
-            <div class="header-title-bar">
-              <span id="ans-slide-title" class="header-title-text">إجابة السؤال الأول</span>
-            </div>
-          </div>
-          <div id="ans-badge" class="question-badge">إجابة ١ من ١٠</div>
-        </div>
-        <div class="slide-body">
-          <div id="user-status-bar" class="user-status-bar"></div>
-
-          <div class="answer-banner">
-            <div id="ans-letter" class="answer-circle-letter">أ</div>
-            <div class="answer-banner-content">
-              <small>الإجابة الصحيحة</small>
-              <strong id="ans-text"></strong>
-            </div>
-          </div>
-
-          <div class="why-box">
-            <div class="why-title">
-              <span class="why-dot"></span>
-              <span>لماذا؟</span>
-            </div>
-            <p id="ans-why" class="why-text"></p>
-          </div>
-
-          <div class="answer-footer-row">
-            <div class="point-pill">إجابة صحيحة = نقطة واحدة | نقاطك الحالية: <span id="live-score">٠</span></div>
-            <button type="button" id="btn-next-step" class="btn-navy" onclick="nextQuestion()">السؤال التالي</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- 5. شاشة سلم التقييم -->
-      <section id="screen-scale" class="screen">
-        <div class="slide-header">
-          <div class="header-title-wrap">
-            <div class="header-title-bar">
-              <span class="header-title-text">سلّم التقييم</span>
-            </div>
-          </div>
-          <div class="question-badge">النتيجة النهائية</div>
-        </div>
-        <div class="slide-body">
-          <p class="instructions-intro">احسب نقاطك ثم حدّد مستواك في الوعي بالأمن المعلوماتي.</p>
-
-          <div class="score-summary-card">
-            <div>
-              <div style="font-size: 0.95rem; opacity: 0.85;">مجموع نقاطك المكتسبة</div>
-              <div class="score-big"><span id="final-score-num">٠</span> من ١٠</div>
-            </div>
-            <div style="text-align: left;">
-              <div style="font-size: 0.95rem; opacity: 0.85;">مستواك في الأمن المعلوماتي</div>
-              <div id="final-tier-name" style="font-size: 1.5rem; font-weight: 900; color: #FFFFFF;">خبير رقمي</div>
-            </div>
-          </div>
-
-          <div class="scale-grid">
-            <div id="tier-expert" class="scale-card tier-expert">
-              <div class="scale-header">٩ – ١٠</div>
-              <div class="scale-body">
-                <div>
-                  <div class="scale-title">خبير رقمي</div>
-                  <div class="scale-desc">وعي متقدم بالنظام والعقوبات ووسائل الحماية</div>
-                </div>
-                <span class="scale-dot"></span>
-              </div>
-            </div>
-
-            <div id="tier-aware" class="scale-card tier-aware">
-              <div class="scale-header">٧ – ٨</div>
-              <div class="scale-body">
-                <div>
-                  <div class="scale-title">واعٍ رقمياً</div>
-                  <div class="scale-desc">معرفة جيدة تحتاج إلى تثبيت بعض التفاصيل</div>
-                </div>
-                <span class="scale-dot"></span>
-              </div>
-            </div>
-
-            <div id="tier-boost" class="scale-card tier-boost">
-              <div class="scale-header">٥ – ٦</div>
-              <div class="scale-body">
-                <div>
-                  <div class="scale-title">بحاجة إلى تعزيز</div>
-                  <div class="scale-desc">يُنصح بمراجعة أنواع الجرائم والعقوبات</div>
-                </div>
-                <span class="scale-dot"></span>
-              </div>
-            </div>
-
-            <div id="tier-review" class="scale-card tier-review">
-              <div class="scale-header">٤ فأقل</div>
-              <div class="scale-body">
-                <div>
-                  <div class="scale-title">بحاجة إلى مراجعة</div>
-                  <div class="scale-desc">يُعاد عرض المحتوى التوعوي كاملاً</div>
-                </div>
-                <span class="scale-dot"></span>
-              </div>
-            </div>
-          </div>
-
-          <div class="actions-center">
-            <button type="button" class="btn-outline" onclick="openReview()">مراجعة جميع الأسئلة</button>
-            <button type="button" class="btn-primary" onclick="goToScreen('screen-thanks')">شاشة الختام</button>
-            <button type="button" class="btn-navy" onclick="restartQuiz()">إعادة المسابقة</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- 6. شاشة مراجعة الإجابات -->
-      <section id="screen-review" class="screen">
-        <div class="slide-header">
-          <div class="header-title-wrap">
-            <div class="header-title-bar">
-              <span class="header-title-text">مراجعة الأسئلة والإجابات</span>
-            </div>
-          </div>
-          <div id="review-score-badge" class="question-badge">٠ / ١٠</div>
-        </div>
-        <div class="slide-body">
-          <div id="review-list" class="review-list"></div>
-          <div class="actions-center">
-            <button type="button" class="btn-navy" onclick="goToScreen('screen-scale')">العودة لسلم التقييم</button>
-            <button type="button" class="btn-primary" onclick="restartQuiz()">إعادة المسابقة</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- 7. شاشة الختام (شكراً لكم) -->
-      <section id="screen-thanks" class="screen">
-        <div class="cover-hero">
-          <div class="cover-grid-bg"></div>
-          <div class="cover-content">
-            <div class="moe-badge">وزارة التعليم • Ministry of Education</div>
-            <h2 class="cover-title" style="font-size: clamp(2.4rem, 5vw, 3.6rem); margin-bottom: 16px;">شكراً لكم</h2>
-            <p class="cover-org" style="font-size: 1.15rem; margin-bottom: 24px;">
-              وحدة الوعي الفكري بالإدارة العامة للتعليم بمحافظة الطائف
-            </p>
-            <div>
-              <span class="designer-pill">تصميم : فوز السالمي</span>
-            </div>
-            <div class="actions-center">
-              <button type="button" class="btn-primary" onclick="restartQuiz()">إعادة المسابقة</button>
-              <button type="button" class="btn-outline" style="background: rgba(255,255,255,0.1); color: #fff; border-color: rgba(255,255,255,0.4);" onclick="goToScreen('screen-scale')">العودة للنتيجة</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- التذييل الثابت المطابق للشرائح -->
-      <footer class="slide-footer">
-        <div class="footer-site">
-          <span class="footer-square"></span>
-          <span>WWW.MOE.GOV.SA</span>
-        </div>
-        <div class="footer-designer">تصميم : فوز السالمي</div>
-        <div>مسابقة الأمن المعلوماتي</div>
-      </footer>
-
-    </div>
-  </main>
-
-  <script>
-    const arabicOrdinals = [
-      'الأول', 'الثاني', 'الثالث', 'الرابع', 'الخامس',
-      'السادس', 'السابع', 'الثامن', 'التاسع', 'العاشر'
-    ];
-
-    const arabicDigits = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
-    function toArabicNum(num) {
-      return String(num).replace(/[0-9]/g, d => arabicDigits[Number(d)]);
-    }
-
-    const quizData = [
-      {
-        q: 'ما المقصود بالجريمة المعلوماتية؟',
-        options: [
-          { letter: 'أ', text: 'كل فعل يُرتكب باستخدام الحاسب الآلي أو الشبكة المعلوماتية بالمخالفة لأحكام النظام' },
-          { letter: 'ب', text: 'أي خطأ فني يقع أثناء استخدام الحاسب الآلي' },
-          { letter: 'ج', text: 'نشر الأخبار والمعلومات عبر مواقع التواصل' },
-          { letter: 'د', text: 'استخدام البرامج المدفوعة دون اشتراك' }
-        ],
-        correct: 0,
-        why: 'هي كل استخدام للحاسب الآلي أو الشبكة المعلوماتية يخالف نظام مكافحة الجرائم المعلوماتية، ويشمل الدخول غير المصرح به للأنظمة والحسابات، والإضرار بالبيانات أو بخصوصية الأفراد عبر الوسائل التقنية.'
-      },
-      {
-        q: 'بأي عام صدر نظام مكافحة الجرائم المعلوماتية بمرسوم ملكي؟',
-        options: [
-          { letter: 'أ', text: '١٤٢٠هـ' },
-          { letter: 'ب', text: '١٤٢٨هـ' },
-          { letter: 'ج', text: '١٤٣٥هـ' },
-          { letter: 'د', text: '١٤٤٢هـ' }
-        ],
-        correct: 1,
-        why: 'صدر النظام بمرسوم ملكي عام ١٤٢٨هـ، ويتكوّن من ١٦ مادة تنظّم الجرائم المعلوماتية والعقوبات المقررة لها.'
-      },
-      {
-        q: 'ما الجهة المختصة بنظام مكافحة الجرائم المعلوماتية؟',
-        options: [
-          { letter: 'أ', text: 'وزارة التجارة' },
-          { letter: 'ب', text: 'النيابة العامة' },
-          { letter: 'ج', text: 'هيئة الاتصالات والفضاء والتقنية' },
-          { letter: 'د', text: 'الهيئة العامة للإحصاء' }
-        ],
-        correct: 2,
-        why: 'هيئة الاتصالات والفضاء والتقنية هي الجهة المختصة بالنظام، وهي المرجع في تنظيم الجرائم المعلوماتية وما يتصل بها.'
-      },
-      {
-        q: 'أي مما يلي ليس من أهداف نظام مكافحة الجرائم المعلوماتية؟',
-        options: [
-          { letter: 'أ', text: 'الحد من وقوع الجرائم المعلوماتية' },
-          { letter: 'ب', text: 'حماية حقوق مستخدمي الحاسبات والشبكات' },
-          { letter: 'ج', text: 'زيادة أرباح شركات الاتصالات' },
-          { letter: 'د', text: 'تعزيز الثقة في التعاملات الإلكترونية' }
-        ],
-        correct: 2,
-        why: 'أهداف النظام أربعة: الحد من الجرائم، وحفظ حقوق المستخدمين، وصون الأمن المعلوماتي، وتعزيز الثقة في التعاملات الإلكترونية بالمجتمع، أما أرباح الشركات فليست من أهدافه.'
-      },
-      {
-        q: 'تلقّى طالب رسالة تهدده بنشر صوره ما لم يدفع مبلغاً مالياً. ما نوع هذه الجريمة؟',
-        options: [
-          { letter: 'أ', text: 'انتحال الشخصية' },
-          { letter: 'ب', text: 'الابتزاز الإلكتروني' },
-          { letter: 'ج', text: 'الاختراق الإلكتروني' },
-          { letter: 'د', text: 'نشر محتوى مسيء' }
-        ],
-        correct: 1,
-        why: 'الابتزاز الإلكتروني هو التهديد بنشر صور أو معلومات مقابل مطالب، والمادة الثالثة تجرّم التهديد أو الابتزاز لحمل الشخص على القيام بفعل أو الامتناع عنه.'
-      },
-      {
-        q: 'أنشأ شخص حساباً باسم زميله وصورته لينشر ما يسيء إليه. هذه الجريمة تُسمّى:',
-        options: [
-          { letter: 'أ', text: 'انتحال الشخصية' },
-          { letter: 'ب', text: 'التنصت والالتقاط' },
-          { letter: 'ج', text: 'العبث بالمواقع' },
-          { letter: 'د', text: 'الاحتيال المالي' }
-        ],
-        correct: 0,
-        why: 'انتحال الشخصية هو استخدام هوية شخص آخر دون إذنه للإضرار به، وهو من أبرز أنواع الجرائم المعلوماتية.'
-      },
-      {
-        q: 'ما العقوبة القصوى المقررة في المادة الثالثة من النظام؟',
-        options: [
-          { letter: 'أ', text: '٦ أشهر سجن و ١٠٠ ألف ريال' },
-          { letter: 'ب', text: 'سنة سجن و ٥٠٠ ألف ريال' },
-          { letter: 'ج', text: '٣ سنوات سجن ومليونا ريال' },
-          { letter: 'د', text: '١٠ سنوات سجن و ٥ ملايين ريال' }
-        ],
-        correct: 1,
-        why: 'تصل عقوبة المادة الثالثة إلى السجن سنة والغرامة ٥٠٠ ألف ريال، وتشمل التنصت، والتهديد، والدخول غير المشروع، والتشهير.'
-      },
-      {
-        q: 'الاحتيال وانتحال الصفة والوصول غير المشروع للبيانات البنكية تعالجها:',
-        options: [
-          { letter: 'أ', text: 'المادة الأولى' },
-          { letter: 'ب', text: 'المادة الثالثة' },
-          { letter: 'ج', text: 'المادة الرابعة' },
-          { letter: 'د', text: 'المادة السابعة' }
-        ],
-        correct: 2,
-        why: 'المادة الرابعة تعالج الاحتيال وانتحال الصفة والوصول إلى البيانات البنكية، وتصل عقوبتها إلى ٣ سنوات سجن وغرامة مليوني ريال.'
-      },
-      {
-        q: 'أقصى عقوبة في النظام (١٠ سنوات سجن و ٥ ملايين ريال) تُطبّق على:',
-        options: [
-          { letter: 'أ', text: 'التشهير بالآخرين' },
-          { letter: 'ب', text: 'الجرائم الماسة بأمن الدولة والإرهاب الإلكتروني' },
-          { letter: 'ج', text: 'التقاط الصور بالجوال' },
-          { letter: 'د', text: 'الدخول غير المشروع لموقع إلكتروني' }
-        ],
-        correct: 1,
-        why: 'المادة السابعة تعالج الجرائم الماسة بأمن الدولة أو الإرهاب الإلكتروني، وعقوبتها تصل إلى ١٠ سنوات سجن وغرامة ٥ ملايين ريال، وهي أشد عقوبة في النظام.'
-      },
-      {
-        q: 'ما أول إجراء صحيح عند التعرّض للابتزاز الإلكتروني؟',
-        options: [
-          { letter: 'أ', text: 'دفع المبلغ لإنهاء الأمر سريعاً' },
-          { letter: 'ب', text: 'التفاوض مع المبتز لتخفيض المبلغ' },
-          { letter: 'ج', text: 'عدم الاستجابة وحفظ الأدلة ثم الإبلاغ' },
-          { letter: 'د', text: 'حذف الحساب وتجاهل الموضوع' }
-        ],
-        correct: 2,
-        why: 'الخطوة الأولى ألا تستجيب لطلبات المبتز ولا تدفع أي مبلغ، ثم تحتفظ بالأدلة (لقطات الشاشة والمحادثات)، وتُبلّغ الجهات المختصة وتخبر أسرتك أو معلمك فوراً.'
-      }
-    ];
-
-    let currentIndex = 0;
-    let score = 0;
-    let userAnswers = [];
-    let timerInterval = null;
-    let timeLeft = 30;
-    let isPaused = false;
-
-    function goToScreen(screenId) {
-      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-      const target = document.getElementById(screenId);
-      if (target) target.classList.add('active');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function startQuiz() {
-      currentIndex = 0;
-      score = 0;
-      userAnswers = [];
-      renderQuestion();
-      goToScreen('screen-question');
-    }
-
-    function restartQuiz() {
-      clearTimer();
-      startQuiz();
-    }
-
-    function renderQuestion() {
-      clearTimer();
-      isPaused = false;
-      timeLeft = 30;
-      document.getElementById('btn-pause').textContent = 'إيقاف مؤقت';
-
-      const item = quizData[currentIndex];
-      const numAr = toArabicNum(currentIndex + 1);
-
-      document.getElementById('q-slide-title').textContent = 'السؤال ' + arabicOrdinals[currentIndex];
-      document.getElementById('q-badge').textContent = 'سؤال ' + numAr + ' من ١٠';
-      document.getElementById('q-circle-num').textContent = numAr;
-      document.getElementById('q-text').textContent = item.q;
-
-      const container = document.getElementById('options-container');
-      container.innerHTML = '';
-
-      item.options.forEach((opt, idx) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'option-btn';
-        btn.innerHTML = `
-          <span class="option-letter">${opt.letter}</span>
-          <span>${opt.text}</span>
-        `;
-        btn.onclick = () => selectAnswer(idx);
-        container.appendChild(btn);
-      });
-
-      updateTimerUI();
-      timerInterval = setInterval(() => {
-        if (!isPaused) {
-          timeLeft--;
-          updateTimerUI();
-          if (timeLeft <= 0) {
-            clearTimer();
-            revealTimeoutAnswer();
-          }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#0b0b0f">
+    <title>منظمي — تنظيم المشاريع والمهام بمخطط جانت</title>
+    <!-- تحميل خط Tajawal من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        bgDark: '#0b0b0f',
+                        cardDark: '#14141c',
+                        cardLight: '#1c1c28',
+                        pinkAccent: '#f9a8d4',
+                        purpleAccent: '#a855f7',
+                        blueAccent: '#3b82f6',
+                    }
+                }
+            }
         }
-      }, 1000);
-    }
+    </script>
+    <style>
+        body {
+            background-color: #0b0b0f;
+            color: #f8fafc;
+            font-family: 'Tajawal', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            overflow-x: hidden;
+        }
+        /* شريط تمرير ناعم */
+        ::-webkit-scrollbar { height: 5px; width: 5px; }
+        ::-webkit-scrollbar-track { background: #14141c; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb { background: #2e2e42; border-radius: 10px; }
 
-    function updateTimerUI() {
-      const pill = document.getElementById('timer-pill');
-      const secEl = document.getElementById('timer-seconds');
-      const bar = document.getElementById('progress-fill');
+        /* تأثيرات الانتقال */
+        .view-section {
+            display: none;
+            animation: slideUpFade 0.26s ease-out forwards;
+        }
+        .view-section.active { display: block; }
+        @keyframes slideUpFade {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
 
-      secEl.textContent = toArabicNum(Math.max(0, timeLeft));
-      const pct = (Math.max(0, timeLeft) / 30) * 100;
-      bar.style.width = pct + '%';
+        /* خلفية شبكة مخطط جانت */
+        .gantt-grid {
+            background-image: linear-gradient(to left, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 40px 100%;
+        }
 
-      if (timeLeft <= 7) {
-        pill.classList.add('warning');
-        bar.style.backgroundColor = '#A83232';
-      } else {
-        pill.classList.remove('warning');
-        bar.style.backgroundColor = '#288BA8';
-      }
-    }
+        /* Checkbox مخصص */
+        .custom-check:checked {
+            background-color: #f9a8d4;
+            border-color: #f9a8d4;
+            background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='%230b0b0f' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e");
+        }
 
-    function togglePause() {
-      isPaused = !isPaused;
-      document.getElementById('btn-pause').textContent = isPaused ? 'استئناف الوقت' : 'إيقاف مؤقت';
-    }
+        /* شريط تنقل سفلي زجاجي */
+        .bottom-nav {
+            background: rgba(20, 20, 28, 0.92);
+            backdrop-filter: blur(16px);
+            border-top: 1px solid rgba(249, 168, 212, 0.14);
+        }
 
-    function clearTimer() {
-      if (timerInterval) {
-        clearInterval(timerInterval);
-        timerInterval = null;
-      }
-    }
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            filter: invert(1) opacity(0.7);
+            cursor: pointer;
+        }
+        /* شريط تمرير النسبة المئوية */
+        input[type="range"] {
+            accent-color: #a855f7;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
 
-    function selectAnswer(selectedIdx) {
-      clearTimer();
-      const item = quizData[currentIndex];
-      const isCorrect = selectedIdx === item.correct;
-      if (isCorrect) score++;
+    <!-- ========================================== -->
+    <!-- 1. شاشة تسجيل الدخول / إنشاء حساب (Auth)   -->
+    <!-- ========================================== -->
+    <div id="authScreen" class="min-h-screen flex items-center justify-center p-5 relative overflow-hidden">
+        <!-- توهجات خلفية ناعمة -->
+        <div class="absolute -top-24 -right-24 w-72 h-72 bg-purpleAccent/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-pinkAccent/15 rounded-full blur-3xl pointer-events-none"></div>
 
-      userAnswers[currentIndex] = {
-        selected: selectedIdx,
-        isCorrect: isCorrect,
-        timedOut: false
-      };
+        <div class="w-full max-w-md bg-cardDark border border-white/10 rounded-[28px] p-6 shadow-2xl relative z-10">
+            <!-- الشعار واسم التطبيق -->
+            <div class="text-center mb-6">
+                <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-gradient-to-br from-pinkAccent via-purpleAccent to-blueAccent p-[2px] shadow-lg">
+                    <div class="w-full h-full bg-cardDark rounded-[14px] flex items-center justify-center">
+                        <!-- أيقونة جانت SVG -->
+                        <svg class="w-8 h-8 text-pinkAccent" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h10M4 12h16M8 18h12" />
+                        </svg>
+                    </div>
+                </div>
+                <h1 class="text-2xl font-extrabold text-white tracking-tight">منظمي</h1>
+                <p class="text-xs text-slate-400 mt-1">تنظيم المشاريع والمهام بمخطط جانت الذكي</p>
+            </div>
 
-      showAnswerScreen(selectedIdx, isCorrect, false);
-    }
+            <!-- تبويبي تسجيل الدخول وحساب جديد -->
+            <div class="grid grid-cols-2 gap-1 bg-bgDark p-1 rounded-2xl mb-5 border border-white/5">
+                <button id="authTabLogin" onclick="switchAuthTab('login')"
+                    class="py-2.5 rounded-xl text-sm font-bold transition bg-cardLight text-pinkAccent shadow">
+                    تسجيل الدخول
+                </button>
+                <button id="authTabRegister" onclick="switchAuthTab('register')"
+                    class="py-2.5 rounded-xl text-sm font-bold transition text-slate-400 hover:text-white">
+                    حساب جديد
+                </button>
+            </div>
 
-    function revealTimeoutAnswer() {
-      clearTimer();
-      userAnswers[currentIndex] = {
-        selected: -1,
-        isCorrect: false,
-        timedOut: true
-      };
-      showAnswerScreen(-1, false, true);
-    }
+            <!-- رسالة خطأ / نجاح -->
+            <div id="authError" class="hidden mb-4 p-3 rounded-2xl bg-red-500/10 border border-red-500/25 text-red-300 text-xs text-center font-medium"></div>
 
-    function showAnswerScreen(selectedIdx, isCorrect, timedOut) {
-      const item = quizData[currentIndex];
-      const correctOpt = item.options[item.correct];
-      const numAr = toArabicNum(currentIndex + 1);
+            <!-- نموذج تسجيل الدخول -->
+            <form id="loginForm" class="space-y-4">
+                <div>
+                    <label class="block text-xs text-slate-300 mb-1.5 font-medium">البريد الإلكتروني</label>
+                    <input type="email" id="loginEmail" required placeholder="name@example.com" dir="ltr"
+                        class="w-full bg-bgDark border border-white/10 rounded-2xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-pinkAccent transition text-left">
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-300 mb-1.5 font-medium">كلمة المرور</label>
+                    <input type="password" id="loginPassword" required placeholder="••••••••" dir="ltr"
+                        class="w-full bg-bgDark border border-white/10 rounded-2xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-purpleAccent transition text-left">
+                </div>
+                <button type="submit"
+                    class="w-full py-3.5 rounded-2xl bg-gradient-to-l from-pinkAccent via-purpleAccent to-blueAccent text-bgDark font-extrabold text-sm shadow-lg active:scale-[0.98] transition">
+                    دخول إلى منظمي
+                </button>
+            </form>
 
-      document.getElementById('ans-slide-title').textContent = 'إجابة السؤال ' + arabicOrdinals[currentIndex];
-      document.getElementById('ans-badge').textContent = 'إجابة ' + numAr + ' من ١٠';
-      document.getElementById('ans-letter').textContent = correctOpt.letter;
-      document.getElementById('ans-text').textContent = correctOpt.text;
-      document.getElementById('ans-why').textContent = item.why;
-      document.getElementById('live-score').textContent = toArabicNum(score);
+            <!-- نموذج إنشاء حساب جديد -->
+            <form id="registerForm" class="space-y-4 hidden">
+                <div>
+                    <label class="block text-xs text-slate-300 mb-1.5 font-medium">الاسم الكامل</label>
+                    <input type="text" id="regName" required placeholder="مثال: ريم عبدالله"
+                        class="w-full bg-bgDark border border-white/10 rounded-2xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-pinkAccent transition">
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-300 mb-1.5 font-medium">البريد الإلكتروني</label>
+                    <input type="email" id="regEmail" required placeholder="name@example.com" dir="ltr"
+                        class="w-full bg-bgDark border border-white/10 rounded-2xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-purpleAccent transition text-left">
+                </div>
+                <div>
+                    <label class="block text-xs text-slate-300 mb-1.5 font-medium">كلمة المرور</label>
+                    <input type="password" id="regPassword" required minlength="4" placeholder="4 أحرف على الأقل" dir="ltr"
+                        class="w-full bg-bgDark border border-white/10 rounded-2xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-blueAccent transition text-left">
+                </div>
+                <button type="submit"
+                    class="w-full py-3.5 rounded-2xl bg-gradient-to-l from-pinkAccent via-purpleAccent to-blueAccent text-bgDark font-extrabold text-sm shadow-lg active:scale-[0.98] transition">
+                    إنشاء حساب وبدء الاستخدام
+                </button>
+            </form>
 
-      const statusBar = document.getElementById('user-status-bar');
-      statusBar.className = 'user-status-bar';
+            <p class="text-[11px] text-center text-slate-500 mt-5">
+                جميع حساباتك ومهامك تُحفظ تلقائياً على جهازك بأمان
+            </p>
+        </div>
+    </div>
 
-      if (timedOut) {
-        statusBar.classList.add('timeout');
-        statusBar.innerHTML = '<span>⏱ انتهى وقت التفكير المخصص للسؤال دون اختيار إجابة.</span><span>٠ نقطة</span>';
-      } else if (isCorrect) {
-        statusBar.classList.add('correct');
-        statusBar.innerHTML = `<span>✔ أحسنتِ! إجابتك (${item.options[selectedIdx].letter}) صحيحة.</span><span>+١ نقطة</span>`;
-      } else {
-        statusBar.classList.add('wrong');
-        statusBar.innerHTML = `<span>✖ إجابتك المختارة (${item.options[selectedIdx].letter}) غير صحيحة.</span><span>٠ نقطة</span>`;
-      }
+    <!-- ========================================== -->
+    <!-- 2. واجهة التطبيق الرئيسية (Main App)       -->
+    <!-- ========================================== -->
+    <div id="appScreen" class="hidden flex-col min-h-screen pb-24">
 
-      const nextBtn = document.getElementById('btn-next-step');
-      nextBtn.textContent = (currentIndex < quizData.length - 1) ? 'السؤال التالي' : 'عرض سلّم التقييم';
+        <!-- الشريط العلوي (Header) -->
+        <header class="sticky top-0 z-30 bg-bgDark/90 backdrop-blur-md border-b border-white/5 px-4 pt-4 pb-3">
+            <div class="max-w-3xl mx-auto">
+                <div class="flex items-center justify-between mb-3">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-pinkAccent via-purpleAccent to-blueAccent p-[1.5px]">
+                            <div class="w-full h-full bg-cardDark rounded-[10px] flex items-center justify-center">
+                                <svg class="w-5 h-5 text-pinkAccent" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h10M4 12h16M8 18h12" />
+                                </svg>
+                            </div>
+                        </div>
+                        <div>
+                            <h1 class="text-lg font-extrabold text-white leading-tight">منظمي</h1>
+                            <p id="welcomeUser" class="text-[11px] text-pinkAccent font-medium">أهلاً بك</p>
+                        </div>
+                    </div>
+                    <button onclick="logout()"
+                        class="text-xs bg-cardLight hover:bg-red-500/20 text-slate-300 hover:text-red-300 px-3 py-1.5 rounded-full border border-white/10 transition active:scale-95 flex items-center gap-1.5">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1" />
+                        </svg>
+                        <span>خروج</span>
+                    </button>
+                </div>
 
-      goToScreen('screen-answer');
-    }
+                <!-- ملخص الإحصائيات -->
+                <div class="grid grid-cols-3 gap-2 mb-2.5">
+                    <div class="bg-cardDark rounded-2xl p-2 border border-white/5 text-center">
+                        <div class="text-[10px] text-slate-400">إجمالي المهام</div>
+                        <div id="statTotal" class="text-base font-extrabold text-white">0</div>
+                    </div>
+                    <div class="bg-cardDark rounded-2xl p-2 border border-white/5 text-center">
+                        <div class="text-[10px] text-slate-400">المكتملة</div>
+                        <div id="statDone" class="text-base font-extrabold text-pinkAccent">0</div>
+                    </div>
+                    <div class="bg-cardDark rounded-2xl p-2 border border-white/5 text-center">
+                        <div class="text-[10px] text-slate-400">نسبة الإنجاز</div>
+                        <div id="statPercent" class="text-base font-extrabold text-blueAccent">0%</div>
+                    </div>
+                </div>
 
-    function nextQuestion() {
-      if (currentIndex < quizData.length - 1) {
-        currentIndex++;
-        renderQuestion();
-        goToScreen('screen-question');
-      } else {
-        showEvaluationScale();
-      }
-    }
+                <!-- شريط التقدم الكلي -->
+                <div class="w-full h-1.5 bg-cardLight rounded-full overflow-hidden">
+                    <div id="overallProgressBar"
+                        class="h-full bg-gradient-to-l from-pinkAccent via-purpleAccent to-blueAccent rounded-full transition-all duration-500"
+                        style="width: 0%;"></div>
+                </div>
+            </div>
+        </header>
 
-    function showEvaluationScale() {
-      document.getElementById('final-score-num').textContent = toArabicNum(score);
+        <!-- المحتوى الرئيسي -->
+        <main class="flex-1 max-w-3xl w-full mx-auto px-4 pt-4">
 
-      document.querySelectorAll('.scale-card').forEach(c => c.classList.remove('active-tier'));
+            <!-- 2.1 تبويب المخطط (Gantt) -->
+            <section id="view-gantt" class="view-section active">
+                <div class="flex items-center justify-between mb-3">
+                    <h2 class="text-base font-bold text-white flex items-center gap-2">
+                        <span class="w-1.5 h-5 rounded-full bg-pinkAccent"></span>
+                        المخطط الزمني (Gantt)
+                    </h2>
+                    <span class="text-[11px] text-slate-400">اسحب يميناً ويساراً</span>
+                </div>
+                <div id="ganttContainer"></div>
+            </section>
 
-      let tierId = 'tier-review';
-      let tierLabel = 'بحاجة إلى مراجعة';
+            <!-- 2.2 تبويب المهام (Tasks) -->
+            <section id="view-tasks" class="view-section">
+                <div class="flex items-center justify-between mb-3">
+                    <h2 class="text-base font-bold text-white flex items-center gap-2">
+                        <span class="w-1.5 h-5 rounded-full bg-purpleAccent"></span>
+                        قائمة المهام
+                    </h2>
+                    <span class="text-[11px] text-slate-400">حدد المكتمل أو عدّل</span>
+                </div>
+                <div id="tasksContainer" class="space-y-3"></div>
+            </section>
 
-      if (score >= 9) {
-        tierId = 'tier-expert';
-        tierLabel = 'خبير رقمي';
-      } else if (score >= 7) {
-        tierId = 'tier-aware';
-        tierLabel = 'واعٍ رقمياً';
-      } else if (score >= 5) {
-        tierId = 'tier-boost';
-        tierLabel = 'بحاجة إلى تعزيز';
-      }
+            <!-- 2.3 تبويب الجدول (Table) -->
+            <section id="view-table" class="view-section">
+                <div class="flex items-center justify-between mb-3">
+                    <h2 class="text-base font-bold text-white flex items-center gap-2">
+                        <span class="w-1.5 h-5 rounded-full bg-blueAccent"></span>
+                        الجدول الزمني الشامل
+                    </h2>
+                    <span class="text-[11px] text-slate-400">ملخص كل المهام</span>
+                </div>
+                <div id="tableContainer"></div>
+            </section>
 
-      document.getElementById(tierId).classList.add('active-tier');
-      document.getElementById('final-tier-name').textContent = tierLabel;
+            <!-- 2.4 تبويب إضافة / تعديل مهمة (Add) -->
+            <section id="view-add" class="view-section">
+                <div class="flex items-center justify-between mb-3">
+                    <h2 id="formHeading" class="text-base font-bold text-white flex items-center gap-2">
+                        <span class="w-1.5 h-5 rounded-full bg-pinkAccent"></span>
+                        إضافة مهمة جديدة
+                    </h2>
+                    <button id="cancelEditBtn" onclick="cancelEdit()" class="hidden text-xs text-slate-400 hover:text-white bg-cardLight px-3 py-1 rounded-full">
+                        إلغاء التعديل
+                    </button>
+                </div>
 
-      goToScreen('screen-scale');
-    }
+                <form id="taskForm" class="bg-cardDark border border-white/5 rounded-3xl p-4 space-y-4 shadow-xl">
+                    <input type="hidden" id="editTaskId">
 
-    function openReview() {
-      document.getElementById('review-score-badge').textContent = toArabicNum(score) + ' / ١٠';
-      const list = document.getElementById('review-list');
-      list.innerHTML = '';
+                    <div>
+                        <label class="block text-xs text-slate-300 mb-1.5 font-medium">اسم المهمة</label>
+                        <input type="text" id="taskName" required placeholder="مثال: تصميم واجهة المتجر"
+                            class="w-full bg-bgDark border border-white/10 rounded-2xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-pinkAccent transition">
+                    </div>
 
-      quizData.forEach((item, idx) => {
-        const record = userAnswers[idx] || { selected: -1, isCorrect: false, timedOut: true };
-        const correctOpt = item.options[item.correct];
-        const userText = record.selected >= 0
-          ? `${item.options[record.selected].letter}) ${item.options[record.selected].text}`
-          : 'لم تُحدَّد إجابة';
+                    <div>
+                        <label class="block text-xs text-slate-300 mb-1.5 font-medium">المرحلة / الفئة</label>
+                        <input type="text" id="taskGroup" placeholder="مثال: التصميم، التطوير، التخطيط"
+                            class="w-full bg-bgDark border border-white/10 rounded-2xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-purpleAccent transition">
+                    </div>
 
-        const div = document.createElement('div');
-        div.className = 'review-item';
-        div.innerHTML = `
-          <div class="review-q">${toArabicNum(idx + 1)}. ${item.q}</div>
-          <div class="review-meta">
-            <span style="color: ${record.isCorrect ? '#15633B' : '#962626'}; font-weight: 700;">
-              إجابتك: ${userText}
-            </span>
-            <span style="color: #0B2545; font-weight: 700;">
-              الصحيحة: ${correctOpt.letter}) ${correctOpt.text}
-            </span>
-          </div>
-        `;
-        list.appendChild(div);
-      });
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs text-slate-300 mb-1.5 font-medium">تاريخ البداية</label>
+                            <input type="date" id="taskStart" required
+                                class="w-full bg-bgDark border border-white/10 rounded-2xl px-3 py-3 text-sm text-white focus:outline-none focus:border-purpleAccent transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs text-slate-300 mb-1.5 font-medium">تاريخ النهاية</label>
+                            <input type="date" id="taskEnd" required
+                                class="w-full bg-bgDark border border-white/10 rounded-2xl px-3 py-3 text-sm text-white focus:outline-none focus:border-blueAccent transition">
+                        </div>
+                    </div>
 
-      goToScreen('screen-review');
-    }
-  </script>
+                    <div>
+                        <div class="flex justify-between items-center mb-1.5">
+                            <label class="text-xs text-slate-300 font-medium">نسبة الإنجاز الأولية</label>
+                            <span id="progressPreview" class="text-xs font-extrabold text-pinkAccent">0%</span>
+                        </div>
+                        <input type="range" id="taskProgress" min="0" max="100" step="5" value="0"
+                            oninput="document.getElementById('progressPreview').textContent = this.value + '%'"
+                            class="w-full h-2 bg-bgDark rounded-lg cursor-pointer">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs text-slate-300 mb-2 font-medium">لون الشريط الزمني</label>
+                        <div class="flex items-center gap-3">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="taskColor" value="#f9a8d4" checked class="sr-only peer">
+                                <div class="w-9 h-9 rounded-full bg-[#f9a8d4] peer-checked:ring-2 peer-checked:ring-white peer-checked:ring-offset-2 peer-checked:ring-offset-cardDark transition"></div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="taskColor" value="#a855f7" class="sr-only peer">
+                                <div class="w-9 h-9 rounded-full bg-[#a855f7] peer-checked:ring-2 peer-checked:ring-white peer-checked:ring-offset-2 peer-checked:ring-offset-cardDark transition"></div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="taskColor" value="#3b82f6" class="sr-only peer">
+                                <div class="w-9 h-9 rounded-full bg-[#3b82f6] peer-checked:ring-2 peer-checked:ring-white peer-checked:ring-offset-2 peer-checked:ring-offset-cardDark transition"></div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="taskColor" value="#34d399" class="sr-only peer">
+                                <div class="w-9 h-9 rounded-full bg-[#34d399] peer-checked:ring-2 peer-checked:ring-white peer-checked:ring-offset-2 peer-checked:ring-offset-cardDark transition"></div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="taskColor" value="#fbbf24" class="sr-only peer">
+                                <div class="w-9 h-9 rounded-full bg-[#fbbf24] peer-checked:ring-2 peer-checked:ring-white peer-checked:ring-offset-2 peer-checked:ring-offset-cardDark transition"></div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="submitTaskBtn"
+                        class="w-full py-3.5 rounded-2xl bg-gradient-to-l from-pinkAccent via-purpleAccent to-blueAccent text-bgDark font-extrabold text-sm shadow-lg active:scale-[0.98] transition">
+                        حفظ وإضافة المهمة
+                    </button>
+                </form>
+            </section>
+
+        </main>
+
+        <!-- شريط التنقل السفلي (4 تبويبات) -->
+        <nav class="bottom-nav fixed bottom-0 left-0 right-0 z-40 px-2 py-2">
+            <div class="max-w-md mx-auto grid grid-cols-4 gap-1">
+                <button onclick="switchTab('gantt')" id="tab-gantt" class="nav-btn flex flex-col items-center justify-center py-2 rounded-2xl text-pinkAccent bg-white/5 transition">
+                    <svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h10M4 12h16M8 18h12" />
+                    </svg>
+                    <span class="text-[11px] font-bold">المخطط</span>
+                </button>
+                <button onclick="switchTab('tasks')" id="tab-tasks" class="nav-btn flex flex-col items-center justify-center py-2 rounded-2xl text-slate-400 hover:text-white transition">
+                    <svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+                    </svg>
+                    <span class="text-[11px] font-bold">المهام</span>
+                </button>
+                <button onclick="switchTab('table')" id="tab-table" class="nav-btn flex flex-col items-center justify-center py-2 rounded-2xl text-slate-400 hover:text-white transition">
+                    <svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                    </svg>
+                    <span class="text-[11px] font-bold">الجدول</span>
+                </button>
+                <button onclick="switchTab('add')" id="tab-add" class="nav-btn flex flex-col items-center justify-center py-2 rounded-2xl text-slate-400 hover:text-white transition">
+                    <svg class="w-5 h-5 mb-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                    </svg>
+                    <span class="text-[11px] font-bold">إضافة</span>
+                </button>
+            </div>
+        </nav>
+    </div>
+
+    <!-- رسالة إشعار سريعة (Toast) -->
+    <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 bg-cardLight border border-pinkAccent/40 text-white text-xs font-bold px-5 py-2.5 rounded-full shadow-2xl opacity-0 pointer-events-none transition-all duration-300">
+        تم الحفظ
+    </div>
+
+    <script>
+        const USERS_KEY = 'munazzami_users_v1';
+        const SESSION_KEY = 'munazzami_current_user_v1';
+
+        let currentUser = null;
+        let tasks = [];
+
+        // أدوات التخزين المحلي
+        function getUsers() {
+            try { return JSON.parse(localStorage.getItem(USERS_KEY)) || []; }
+            catch { return []; }
+        }
+        function saveUsers(users) {
+            localStorage.setItem(USERS_KEY, JSON.stringify(users));
+        }
+        function getTasksKey() {
+            return `munazzami_tasks_${currentUser.email.toLowerCase()}`;
+        }
+        function loadTasks() {
+            if (!currentUser) return [];
+            try { return JSON.parse(localStorage.getItem(getTasksKey())) || []; }
+            catch { return []; }
+        }
+        function saveTasks() {
+            if (!currentUser) return;
+            localStorage.setItem(getTasksKey(), JSON.stringify(tasks));
+        }
+
+        // عرض إشعار لطيف
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            toast.classList.add('opacity-100');
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'pointer-events-none');
+                toast.classList.remove('opacity-100');
+            }, 2200);
+        }
+
+        // التبديل بين تبويب تسجيل الدخول وحساب جديد
+        function switchAuthTab(mode) {
+            const loginForm = document.getElementById('loginForm');
+            const regForm = document.getElementById('registerForm');
+            const tabLogin = document.getElementById('authTabLogin');
+            const tabReg = document.getElementById('authTabRegister');
+            const err = document.getElementById('authError');
+            err.classList.add('hidden');
+
+            if (mode === 'login') {
+                loginForm.classList.remove('hidden');
+                regForm.classList.add('hidden');
+                tabLogin.className = 'py-2.5 rounded-xl text-sm font-bold transition bg-cardLight text-pinkAccent shadow';
+                tabReg.className = 'py-2.5 rounded-xl text-sm font-bold transition text-slate-400 hover:text-white';
+            } else {
+                loginForm.classList.add('hidden');
+                regForm.classList.remove('hidden');
+                tabReg.className = 'py-2.5 rounded-xl text-sm font-bold transition bg-cardLight text-pinkAccent shadow';
+                tabLogin.className = 'py-2.5 rounded-xl text-sm font-bold transition text-slate-400 hover:text-white';
+            }
+        }
+
+        function showAuthError(msg) {
+            const err = document.getElementById('authError');
+            err.textContent = msg;
+            err.classList.remove('hidden');
+        }
+
+        // إنشاء حساب جديد
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('regName').value.trim();
+            const email = document.getElementById('regEmail').value.trim().toLowerCase();
+            const password = document.getElementById('regPassword').value;
+
+            const users = getUsers();
+            if (users.some(u => u.email === email)) {
+                showAuthError('هذا البريد الإلكتروني مسجل مسبقاً.');
+                return;
+            }
+
+            const newUser = { name, email, password };
+            users.push(newUser);
+            saveUsers(users);
+            loginUser(newUser);
+            showToast(`أهلاً بك يا ${name} في منظمي!`);
+        });
+
+        // تسجيل الدخول
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value.trim().toLowerCase();
+            const password = document.getElementById('loginPassword').value;
+
+            const users = getUsers();
+            const found = users.find(u => u.email === email && u.password === password);
+            if (!found) {
+                showAuthError('البريد الإلكتروني أو كلمة المرور غير صحيحة.');
+                return;
+            }
+            loginUser(found);
+            showToast(`مرحباً بعودتك، ${found.name}`);
+        });
+
+        function loginUser(user) {
+            currentUser = { name: user.name, email: user.email };
+            localStorage.setItem(SESSION_KEY, JSON.stringify(currentUser));
+            tasks = loadTasks(); // فارغة تماماً للمستخدم الجديد
+            document.getElementById('welcomeUser').textContent = `أهلاً، ${currentUser.name}`;
+            document.getElementById('authScreen').classList.add('hidden');
+            document.getElementById('appScreen').classList.remove('hidden');
+            document.getElementById('appScreen').classList.add('flex');
+            setDefaultDates();
+            renderAll();
+            switchTab('gantt');
+        }
+
+        function logout() {
+            localStorage.removeItem(SESSION_KEY);
+            currentUser = null;
+            tasks = [];
+            document.getElementById('appScreen').classList.add('hidden');
+            document.getElementById('appScreen').classList.remove('flex');
+            document.getElementById('authScreen').classList.remove('hidden');
+            document.getElementById('loginForm').reset();
+            document.getElementById('registerForm').reset();
+            document.getElementById('authError').classList.add('hidden');
+        }
+
+        // ضبط التواريخ الافتراضية في نموذج الإضافة لتاريخ اليوم + 3 أيام
+        function setDefaultDates() {
+            const today = new Date();
+            const plus3 = new Date();
+            plus3.setDate(today.getDate() + 3);
+            const fmt = d => d.toISOString().split('T')[0];
+            document.getElementById('taskStart').value = fmt(today);
+            document.getElementById('taskEnd').value = fmt(plus3);
+        }
+
+        // التبديل بين تبويبات التطبيق
+        function switchTab(tabId) {
+            document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+            document.getElementById(`view-${tabId}`).classList.add('active');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('text-pinkAccent', 'bg-white/5');
+                btn.classList.add('text-slate-400');
+            });
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            activeBtn.classList.remove('text-slate-400');
+            activeBtn.classList.add('text-pinkAccent', 'bg-white/5');
+        }
+
+        // حساب عدد الأيام
+        function calcDays(startStr, endStr) {
+            const s = new Date(startStr);
+            const e = new Date(endStr);
+            return Math.max(1, Math.round((e - s) / (1000 * 60 * 60 * 24)) + 1);
+        }
+
+        // بطاقة الحالة الفارغة (Empty State)
+        function emptyStateHtml(title, subtitle) {
+            return `
+            <div class="bg-cardDark border border-dashed border-white/15 rounded-3xl p-8 text-center shadow-lg">
+                <div class="w-16 h-16 mx-auto mb-4 rounded-2xl bg-cardLight flex items-center justify-center border border-white/5">
+                    <svg class="w-8 h-8 text-pinkAccent/80" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 13h6m-3-3v6m-9 1V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z" />
+                    </svg>
+                </div>
+                <h3 class="text-base font-extrabold text-white mb-1">${title}</h3>
+                <p class="text-xs text-slate-400 mb-5 leading-relaxed">${subtitle}</p>
+                <button onclick="switchTab('add')"
+                    class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-l from-pinkAccent via-purpleAccent to-blueAccent text-bgDark text-sm font-extrabold shadow-lg active:scale-95 transition">
+                    <span>+ إضافة أول مهمة</span>
+                </button>
+            </div>`;
+        }
+
+        // تحديث الإحصائيات العلوية
+        function renderStats() {
+            const total = tasks.length;
+            const done = tasks.filter(t => Number(t.progress) === 100).length;
+            const avgPct = total === 0 ? 0 : Math.round(tasks.reduce((sum, t) => sum + Number(t.progress), 0) / total);
+
+            document.getElementById('statTotal').textContent = total;
+            document.getElementById('statDone').textContent = done;
+            document.getElementById('statPercent').textContent = `${avgPct}%`;
+            document.getElementById('overallProgressBar').style.width = `${avgPct}%`;
+        }
+
+        // عرض مخطط جانت
+        function renderGantt() {
+            const container = document.getElementById('ganttContainer');
+            if (tasks.length === 0) {
+                container.innerHTML = emptyStateHtml(
+                    'مخططك الزمني فارغ حالياً',
+                    'ابدأ بإضافة أول مهمة لتشاهدها فوراً على شكل شريط زمني ملون وتفاعلي.'
+                );
+                return;
+            }
+
+            let minDate = new Date(tasks[0].start);
+            let maxDate = new Date(tasks[0].end);
+            tasks.forEach(t => {
+                const s = new Date(t.start);
+                const e = new Date(t.end);
+                if (s < minDate) minDate = s;
+                if (e > maxDate) maxDate = e;
+            });
+
+            const totalDays = Math.max(7, Math.round((maxDate - minDate) / (1000 * 60 * 60 * 24)) + 1);
+            const dayWidth = 40;
+            const chartWidth = totalDays * dayWidth;
+
+            let headerDays = '';
+            for (let i = 0; i < totalDays; i++) {
+                const cur = new Date(minDate);
+                cur.setDate(cur.getDate() + i);
+                headerDays += `<div style="width:${dayWidth}px" class="shrink-0 text-center py-2 text-[10px] text-slate-400 border-r border-white/5">
+                    ${cur.getDate()}/${cur.getMonth() + 1}
+                </div>`;
+            }
+
+            const rowsHtml = tasks.map(t => {
+                const offsetDays = Math.round((new Date(t.start) - minDate) / (1000 * 60 * 60 * 24));
+                const dur = calcDays(t.start, t.end);
+                const rightPx = offsetDays * dayWidth;
+                const widthPx = Math.max(dur * dayWidth - 4, 34);
+                const pct = Number(t.progress);
+
+                return `
+                <div class="flex items-center border-t border-white/5 hover:bg-white/[0.02] transition">
+                    <div class="w-36 shrink-0 py-3 px-3 border-l border-white/5 sticky right-0 bg-cardDark z-10 cursor-pointer" onclick="startEditTask(${t.id})">
+                        <div class="text-xs font-bold text-white truncate">${t.name}</div>
+                        <div class="text-[10px] text-slate-400 mt-0.5 truncate">${t.group || 'عام'} • ${dur} أيام</div>
+                    </div>
+                    <div class="relative h-12 gantt-grid" style="width:${chartWidth}px">
+                        <div onclick="startEditTask(${t.id})"
+                            style="right:${rightPx}px; width:${widthPx}px; background-color:${t.color}24; border-color:${t.color};"
+                            class="absolute top-2.5 h-7 rounded-xl border overflow-hidden flex items-center px-2 cursor-pointer active:scale-95 transition">
+                            <div style="width:${pct}%; background-color:${t.color}; opacity:0.55;" class="absolute inset-y-0 right-0 transition-all duration-300"></div>
+                            <span class="relative z-10 text-[10px] font-extrabold text-white drop-shadow">${pct}%</span>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+
+            container.innerHTML = `
+            <div class="bg-cardDark border border-white/5 rounded-3xl overflow-hidden shadow-xl">
+                <div class="overflow-x-auto">
+                    <div class="min-w-max">
+                        <div class="flex bg-cardLight/80 border-b border-white/10">
+                            <div class="w-36 shrink-0 py-2 px-3 text-xs font-bold text-slate-300 border-l border-white/5 sticky right-0 bg-cardLight z-20">المهمة</div>
+                            <div class="flex" style="width:${chartWidth}px">${headerDays}</div>
+                        </div>
+                        <div>${rowsHtml}</div>
+                    </div>
+                </div>
+            </div>`;
+        }
+
+        // عرض قائمة المهام
+        function renderTasks() {
+            const container = document.getElementById('tasksContainer');
+            if (tasks.length === 0) {
+                container.innerHTML = emptyStateHtml(
+                    'لا توجد مهام بعد',
+                    'أضف مهامك الآن لتتابع إنجازك وتتحكم فيها عبر مربعات الاختيار بسهولة.'
+                );
+                return;
+            }
+
+            container.innerHTML = tasks.map(t => {
+                const isDone = Number(t.progress) === 100;
+                const dur = calcDays(t.start, t.end);
+
+                return `
+                <div class="bg-cardDark border border-white/5 rounded-3xl p-4 shadow-lg">
+                    <div class="flex items-start gap-3">
+                        <input type="checkbox" ${isDone ? 'checked' : ''} onchange="toggleTaskDone(${t.id})"
+                            class="custom-check appearance-none w-5 h-5 mt-0.5 rounded-lg border-2 border-slate-600 shrink-0 transition cursor-pointer">
+                        <div class="flex-1 min-w-0">
+                            <div class="flex items-center justify-between gap-2">
+                                <h3 class="text-sm font-bold truncate ${isDone ? 'line-through text-slate-500' : 'text-white'}">${t.name}</h3>
+                                <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full bg-cardLight shrink-0" style="color:${t.color}">${t.progress}%</span>
+                            </div>
+                            <div class="flex flex-wrap items-center gap-2 mt-1.5 text-[11px] text-slate-400">
+                                <span class="px-2 py-0.5 rounded-full bg-bgDark border border-white/5 text-slate-300">${t.group || 'عام'}</span>
+                                <span dir="ltr">${t.start} → ${t.end}</span>
+                                <span>(${dur} أيام)</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-bgDark rounded-full overflow-hidden mt-3">
+                                <div class="h-full rounded-full transition-all duration-300" style="width:${t.progress}%; background-color:${t.color}"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-end gap-2 mt-3 pt-2.5 border-t border-white/5">
+                        <button onclick="startEditTask(${t.id})" class="text-[11px] font-bold text-slate-300 hover:text-pinkAccent px-3 py-1 rounded-xl bg-cardLight transition">تعديل</button>
+                        <button onclick="deleteTask(${t.id})" class="text-[11px] font-bold text-red-400 hover:text-red-300 px-3 py-1 rounded-xl bg-red-500/10 transition">حذف</button>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        // عرض الجدول الزمني
+        function renderTable() {
+            const container = document.getElementById('tableContainer');
+            if (tasks.length === 0) {
+                container.innerHTML = emptyStateHtml(
+                    'الجدول الزمني فارغ',
+                    'عند إضافة مهامك ستظهر هنا مرتبة في جدول واضح يضم التواريخ والمدة والحالة.'
+                );
+                return;
+            }
+
+            const rows = tasks.map(t => {
+                const dur = calcDays(t.start, t.end);
+                const pct = Number(t.progress);
+                let badge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-700/50 text-slate-300">لم يبدأ</span>`;
+                if (pct === 100) badge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300">مكتمل</span>`;
+                else if (pct > 0) badge = `<span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-purpleAccent/20 text-pinkAccent">جاري ${pct}%</span>`;
+
+                return `
+                <tr class="hover:bg-white/[0.03] transition cursor-pointer" onclick="startEditTask(${t.id})">
+                    <td class="py-3 px-3 font-bold text-white whitespace-nowrap">
+                        <span class="inline-block w-2 h-2 rounded-full ml-1.5" style="background-color:${t.color}"></span>
+                        ${t.name}
+                    </td>
+                    <td class="py-3 px-3 text-xs text-slate-300 whitespace-nowrap">${t.group || 'عام'}</td>
+                    <td class="py-3 px-3 text-xs text-slate-300 whitespace-nowrap" dir="ltr">${t.start}</td>
+                    <td class="py-3 px-3 text-xs text-slate-300 whitespace-nowrap" dir="ltr">${t.end}</td>
+                    <td class="py-3 px-3 text-xs text-center font-bold text-pinkAccent whitespace-nowrap">${dur} أيام</td>
+                    <td class="py-3 px-3 text-center whitespace-nowrap">${badge}</td>
+                </tr>`;
+            }).join('');
+
+            container.innerHTML = `
+            <div class="bg-cardDark border border-white/5 rounded-3xl overflow-hidden shadow-xl">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-right border-collapse min-w-[540px]">
+                        <thead>
+                            <tr class="bg-cardLight text-slate-300 text-xs border-b border-white/5">
+                                <th class="py-3 px-3 font-bold">الاسم</th>
+                                <th class="py-3 px-3 font-bold">المرحلة</th>
+                                <th class="py-3 px-3 font-bold">البداية</th>
+                                <th class="py-3 px-3 font-bold">النهاية</th>
+                                <th class="py-3 px-3 font-bold text-center">المدة</th>
+                                <th class="py-3 px-3 font-bold text-center">الحالة</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-white/5 text-sm">${rows}</tbody>
+                    </table>
+                </div>
+            </div>`;
+        }
+
+        function renderAll() {
+            renderStats();
+            renderGantt();
+            renderTasks();
+            renderTable();
+        }
+
+        // تبديل حالة الإنجاز عبر Checkbox
+        function toggleTaskDone(id) {
+            const task = tasks.find(t => t.id === id);
+            if (!task) return;
+            task.progress = Number(task.progress) === 100 ? 0 : 100;
+            saveTasks();
+            renderAll();
+        }
+
+        // حذف مهمة
+        function deleteTask(id) {
+            tasks = tasks.filter(t => t.id !== id);
+            saveTasks();
+            renderAll();
+            showToast('تم حذف المهمة');
+        }
+
+        // بدء تعديل مهمة
+        function startEditTask(id) {
+            const task = tasks.find(t => t.id === id);
+            if (!task) return;
+            document.getElementById('editTaskId').value = task.id;
+            document.getElementById('taskName').value = task.name;
+            document.getElementById('taskGroup').value = task.group || '';
+            document.getElementById('taskStart').value = task.start;
+            document.getElementById('taskEnd').value = task.end;
+            document.getElementById('taskProgress').value = task.progress;
+            document.getElementById('progressPreview').textContent = task.progress + '%';
+            const colorInput = document.querySelector(`input[name="taskColor"][value="${task.color}"]`);
+            if (colorInput) colorInput.checked = true;
+
+            document.getElementById('formHeading').innerHTML = `<span class="w-1.5 h-5 rounded-full bg-purpleAccent"></span> تعديل المهمة`;
+            document.getElementById('submitTaskBtn').textContent = 'حفظ التعديلات';
+            document.getElementById('cancelEditBtn').classList.remove('hidden');
+            switchTab('add');
+        }
+
+        function cancelEdit() {
+            document.getElementById('editTaskId').value = '';
+            document.getElementById('taskForm').reset();
+            setDefaultDates();
+            document.getElementById('progressPreview').textContent = '0%';
+            document.getElementById('formHeading').innerHTML = `<span class="w-1.5 h-5 rounded-full bg-pinkAccent"></span> إضافة مهمة جديدة`;
+            document.getElementById('submitTaskBtn').textContent = 'حفظ وإضافة المهمة';
+            document.getElementById('cancelEditBtn').classList.add('hidden');
+        }
+
+        // حفظ مهمة جديدة أو معدّلة
+        document.getElementById('taskForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const editId = document.getElementById('editTaskId').value;
+            const name = document.getElementById('taskName').value.trim();
+            const group = document.getElementById('taskGroup').value.trim() || 'عام';
+            const start = document.getElementById('taskStart').value;
+            const end = document.getElementById('taskEnd').value;
+            const progress = Number(document.getElementById('taskProgress').value);
+            const color = document.querySelector('input[name="taskColor"]:checked').value;
+
+            if (new Date(end) < new Date(start)) {
+                showToast('تاريخ النهاية يجب أن يكون بعد تاريخ البداية');
+                return;
+            }
+
+            if (editId) {
+                const idx = tasks.findIndex(t => t.id === Number(editId));
+                if (idx !== -1) {
+                    tasks[idx] = { id: Number(editId), name, group, start, end, progress, color };
+                }
+                showToast('تم تحديث المهمة بنجاح');
+            } else {
+                tasks.push({ id: Date.now(), name, group, start, end, progress, color });
+                showToast('تمت إضافة المهمة بنجاح');
+            }
+
+            saveTasks();
+            renderAll();
+            cancelEdit();
+            switchTab('gantt');
+        });
+
+        // التحقق التلقائي من الجلسة عند فتح التطبيق
+        window.addEventListener('DOMContentLoaded', () => {
+            try {
+                const savedSession = localStorage.getItem(SESSION_KEY);
+                if (savedSession) {
+                    loginUser(JSON.parse(savedSession));
+                }
+            } catch (e) {
+                console.error(e);
+            }
+        });
+    </script>
 </body>
 </html>
